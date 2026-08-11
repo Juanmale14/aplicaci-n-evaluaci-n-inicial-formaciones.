@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Evaluación Inicial - Formación IA</title>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- External Libraries for Charts, Excel & PDF Export -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* Modern Custom CSS Reset & Motril Pastel Blue Palette */
+        :root {
+            --motril-blue-primary: #0077c8;
+            --motril-blue-dark: #005691;
+            --motril-blue-light: #e6f3ff;
+            --motril-blue-soft: #b8deff;
+            --motril-sky: #f0f7ff;
+            --bg-body: #f4f8fc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #dbeafe;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 119, 200, 0.06);
+            --shadow-md: 0 8px 24px rgba(0, 119, 200, 0.12);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            --motril-blue-primary: #38bdf8;
+            --motril-blue-dark: #0f172a;
+            --motril-blue-light: #1e293b;
+            --motril-blue-soft: #334155;
+            --motril-sky: #0f172a;
+            --bg-body: #090d16;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--motril-blue-dark) 0%, var(--motril-blue-primary) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 86, 145, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .brand-title h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .brand-title p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--motril-blue-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .btn-projection {
+            background-color: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);
+        }
+
+        .btn-projection:hover {
+            background-color: #7c3aed;
+            transform: translateY(-1px);
+        }
+
+        /* */
+        .projection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #f4f8fc;
+            color: #1e293b;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .projection-overlay.active {
+            display: flex;
+        }
+
+        .projection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 1rem;
+        }
+
+        .projection-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0077c8;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .projection-close {
+            background: #e2e8f0;
+            border: none;
+            color: #1e293b;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .projection-close:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .projection-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        .projection-slide-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 100%;
+            max-height: 65vh;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 119, 200, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .projection-slide-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #005691;
+        }
+
+        .projection-chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-height: 480px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .projection-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 119, 200, 0.1);
+            color: #0077c8;
+            border: 1px solid rgba(0, 119, 200, 0.3);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .projection-nav-btn:hover {
+            background: #0077c8;
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .projection-nav-prev { left: 1rem; }
+        .projection-nav-next { right: 1rem; }
+
+        .projection-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #dbeafe;
+            padding-top: 1rem;
+        }
+
+        .projection-counter {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .projection-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: #0077c8;
+            width: 28px;
+            border-radius: 12px;
+        }
+
+        main {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-banner {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .status-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 1.8s infinite;
+        }
+
+        .pulse-dot.offline {
+            background-color: #f59e0b;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .badge-count {
+            background: var(--motril-blue-light);
+            color: var(--motril-blue-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid var(--motril-blue-soft);
+        }
+
+        .btn-refresh {
+            background-color: var(--motril-blue-light);
+            color: var(--motril-blue-primary);
+            border: 1px solid var(--motril-blue-soft);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-refresh:hover {
+            background-color: var(--motril-blue-primary);
+            color: white;
+        }
+
+        .btn-info {
+            background-color: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-info:hover {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        .block-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--motril-sky);
+        }
+
+        .block-number {
+            background: linear-gradient(135deg, var(--motril-blue-primary), var(--motril-blue-dark));
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .block-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--motril-blue-dark);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chart-card {
+            background: var(--motril-sky);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chart-card h4 {
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tools-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .tool-tag {
+            background: white;
+            color: var(--motril-blue-dark);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--motril-blue-soft);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .tool-tag .count {
+            background: var(--motril-blue-primary);
+            color: white;
+            border-radius: 10px;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: linear-gradient(180deg, #ffffff 0%, var(--motril-sky) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-card h5 {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--motril-blue-primary);
+            line-height: 1;
+        }
+
+        .kpi-subtext {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        .search-box {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--motril-blue-primary);
+            box-shadow: 0 0 0 3px rgba(0, 119, 200, 0.15);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.4rem;
+        }
+
+        .feedback-card {
+            background: var(--motril-sky);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--motril-blue-soft);
+        }
+
+        .feedback-text {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .feedback-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0, 119, 200, 0.1);
+            padding-top: 0.6rem;
+        }
+
+        .admin-lock-card {
+            max-width: 420px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .admin-lock-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--motril-blue-light);
+            color: var(--motril-blue-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .pin-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .pin-input-group input {
+            width: 100%;
+            max-width: 220px;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 0.3em;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-color);
+            outline: none;
+            font-weight: 700;
+        }
+
+        .pin-input-group input:focus {
+            border-color: var(--motril-blue-primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--motril-blue-primary), var(--motril-blue-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 119, 200, 0.25);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--motril-blue-dark);
+            border: 1px solid var(--motril-blue-soft);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: var(--motril-blue-light);
+            border-color: var(--motril-blue-primary);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #0077c8;
+            color: white;
+            padding: 0.9rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .admin-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .admin-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .admin-action-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .admin-action-card h3 {
+            font-size: 1.1rem;
+            color: var(--motril-blue-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .admin-action-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .config-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .config-input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .config-input-group input {
+            padding: 0.7rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .gas-code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            overflow-x: auto;
+            max-height: 220px;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid var(--motril-sky);
+            padding-bottom: 0.8rem;
+        }
+
+        .modal-header h3 {
+            color: var(--motril-blue-dark);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        .instructions-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .instructions-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .instructions-step {
+            background: var(--motril-blue-light);
+            color: var(--motril-blue-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .instructions-text h4 {
+            color: var(--motril-blue-dark);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .instructions-text p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid var(--border-color);
+            padding: 1.8rem;
+            text-align: center;
+            margin-top: auto;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.02);
+        }
+
+        footer p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        footer a {
+            color: var(--motril-blue-primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--motril-blue-dark);
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .tab-btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .block-section {
+                padding: 1.2rem;
+            }
+
+            .banner-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="brand-logo">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                </div>
+                <div class="brand-title">
+                    <h1>ENCUESTA DE EVALUACIÓN INICIAL</h1>
+                    <p>Análisis de datos en directo | Formación IA</p>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('usuarios')">
+                    <i class="fa-solid fa-users"></i> Pestaña Usuarios
+                </button>
+                <button class="tab-btn" onclick="switchTab('admin')">
+                    <i class="fa-solid fa-user-gear"></i> Administración
+                </button>
+            </nav>
+
+            <div class="header-controls">
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema (Claro/Oscuro)">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- TAB 1: USUARIOS -->
+        <section id="tab-usuarios" class="tab-content active">
+            <!-- Status and Control Bar -->
+            <div class="status-banner">
+                <div class="status-info">
+                    <span id="sync-dot" class="pulse-dot"></span>
+                    <span id="sync-text">Estado: Conectado (Modo en vivo)</span>
+                    <span class="badge-count" id="response-count">Respuestas: 0</span>
+                </div>
+                <div class="banner-actions">
+                    <button class="btn-projection" onclick="openProjectionMode()">
+                        <i class="fa-solid fa-expand"></i> Modo Proyección
+                    </button>
+                    <button class="btn-info" onclick="toggleInstructionsModal(true)">
+                        <i class="fa-solid fa-circle-info"></i> Instrucciones de uso
+                    </button>
+                    <button class="btn-refresh" onclick="fetchDataFromScript(true)">
+                        <i class="fa-solid fa-rotate"></i> Actualizar Ahora
+                    </button>
+                </div>
+            </div>
+
+            <!-- BLOQUE 1: Uso de la IA en el día a día -->
+            <div class="block-section" id="block-1">
+                <div class="block-header">
+                    <div class="block-number">1</div>
+                    <div class="block-title">Uso de la IA en el Día a Día</div>
+                </div>
+                <div class="grid-2">
+                    <div class="chart-card">
+                        <h4>Frecuencia de Herramientas más Utilizadas</h4>
+                        <div class="chart-container">
+                            <canvas id="chartToolsBar"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Distribución de Categorías</h4>
+                        <div class="chart-container">
+                            <canvas id="chartToolsDoughnut"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <h5 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.6rem;">Herramientas Detectadas en Respuestas</h5>
+                    <div class="tools-cloud" id="toolsCloudContainer">
+                        <!-- Dynamic Tags -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE 2: Autoevaluación de conocimientos previos (Escala 0 - 10) -->
+            <div class="block-section" id="block-2">
+                <div class="block-header">
+                    <div class="block-number">2</div>
+                    <div class="block-title">Autoevaluación de Conocimientos Previos y Competencia Digital (Escala 0 a 10)</div>
+                </div>
+
+                <div class="kpi-container">
+                    <div class="kpi-card">
+                        <h5>Promedio Conocimiento IA</h5>
+                        <div class="kpi-value" id="kpi-ai-avg">0.0</div>
+                        <div class="kpi-subtext">Escala 0 - 10</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h5>Promedio Competencia Digital</h5>
+                        <div class="kpi-value" id="kpi-digital-avg">0.0</div>
+                        <div class="kpi-subtext">Escala 0 - 10</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h5>Brecha Digital / IA</h5>
+                        <div class="kpi-value" id="kpi-gap">0.0</div>
+                        <div class="kpi-subtext">Diferencia de conocimientos</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="chart-card">
+                        <h4>Nivel de Conocimientos sobre IA (0 a 10)</h4>
+                        <div class="chart-container">
+                            <canvas id="chartAiBar"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Nivel de Competencia Digital (0 a 10)</h4>
+                        <div class="chart-container">
+                            <canvas id="chartDigitalBar"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE 3: Expectativas previas y propuestas -->
+            <div class="block-section" id="block-3">
+                <div class="block-header">
+                    <div class="block-number">3</div>
+                    <div class="block-title">Expectativas Previas y Propuestas para la Formación</div>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por palabra clave en expectativas o propuestas..." oninput="filterExpectations()">
+                </div>
+
+                <div class="feedback-grid" id="feedbackGrid">
+                    <!-- Dynamic Feedback Cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ADMINISTRACIÓN -->
+        <section id="tab-admin" class="tab-content">
+            <!-- Password Lock Card -->
+            <div id="admin-lock" class="admin-lock-card">
+                <div class="admin-lock-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2>Acceso Restringido</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">
+                    Introduce la clave de administración para acceder a la gestión y enlaces directos.
+                </p>
+                <div class="pin-input-group">
+                    <input type="password" id="adminPin" maxlength="4" placeholder="••••" onkeyup="if(event.key==='Enter') verifyPin()">
+                </div>
+                <button class="btn-primary" onclick="verifyPin()">
+                    <i class="fa-solid fa-key"></i> Acceder a Administración
+                </button>
+                <div id="pinError" class="error-msg">Clave incorrecta. Inténtalo de nuevo.</div>
+            </div>
+
+            <!-- Admin Panel Content (Hidden by default) -->
+            <div id="admin-panel" class="admin-dashboard" style="display: none;">
+                <div class="status-banner" style="background: var(--motril-blue-light); border-color: var(--motril-blue-soft);">
+                    <div class="status-info" style="color: var(--motril-blue-dark);">
+                        <i class="fa-solid fa-shield-halved" style="font-size: 1.2rem;"></i>
+                        <span>Panel de Administración Autorizado</span>
+                    </div>
+                    <button class="btn-secondary" onclick="lockAdmin()" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                    </button>
+                </div>
+
+                <!-- Admin Action Buttons Grid -->
+                <div class="admin-actions-grid">
+                    <!-- Enlace Formulario -->
+                    <div class="admin-action-card">
+                        <h3><i class="fa-solid fa-pen-to-square" style="color: var(--motril-blue-primary);"></i> Formulario de Encuesta</h3>
+                        <p>Acceso directo al formulario para ser compartido con los alumnos participantes.</p>
+                        <a id="btnLinkForms" href="https://docs.google.com/forms/d/e/1FAIpQLSfXvOnO-40lpjwwr9o3N7BLcrscQBwdjMUXMqX60WY4brxb3Q/viewform?usp=header" target="_blank" class="btn-secondary">
+                            <i class="fa-solid fa-external-link"></i> Abrir Formulario
+                        </a>
+                    </div>
+
+                    <!-- Enlace Base de Datos -->
+                    <div class="admin-action-card">
+                        <h3><i class="fa-solid fa-database" style="color: #ef4444;"></i> Base de Datos (Google Sheet)</h3>
+                        <p>Acceso a la hoja de cálculo de Google para consultar o borrar respuestas existentes.</p>
+                        <a id="btnLinkSheet" href="https://docs.google.com/spreadsheets/d/1i41Nv7XBOk8FvVcJYCWg53ImmpKXMW0Bz87uoBSJEOM/edit?usp=sharing" target="_blank" class="btn-danger">
+                            <i class="fa-solid fa-table"></i> Ir a Google Sheet (Borrar Datos)
+                        </a>
+                    </div>
+
+                    <!-- Exportar PDF -->
+                    <div class="admin-action-card">
+                        <h3><i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> Exportar Informe PDF</h3>
+                        <p>Genera un informe visual completo en formato PDF con todos los bloques de la encuesta.</p>
+                        <button onclick="exportToPDF()" class="btn-primary" style="background: #dc2626;">
+                            <i class="fa-solid fa-download"></i> Descargar PDF
+                        </button>
+                    </div>
+
+                    <!-- Exportar Excel -->
+                    <div class="admin-action-card">
+                        <h3><i class="fa-solid fa-file-excel" style="color: #16a34a;"></i> Exportar Excel</h3>
+                        <p>Descarga un archivo .xlsx estructurado con los datos de las respuestas recibidas.</p>
+                        <button onclick="exportToExcel()" class="btn-primary" style="background: #16a34a;">
+                            <i class="fa-solid fa-file-export"></i> Descargar Excel (.xlsx)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Apps Script Connection Settings -->
+                <div class="block-section">
+                    <div class="block-header">
+                        <div class="block-number"><i class="fa-solid fa-plug" style="font-size:0.9rem;"></i></div>
+                        <div class="block-title">Configuración de Conexión (Google Apps Script & Enlaces)</div>
+                    </div>
+
+                    <div class="config-input-group">
+                        <label for="gasUrlInput">URL de la Web App de Apps Script (Google Sheet JSON):</label>
+                        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" onchange="saveConfig()">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                        <div class="config-input-group">
+                            <label for="formUrlInput">URL del Formulario de Google:</label>
+                            <input type="url" id="formUrlInput" placeholder="https://docs.google.com/forms/d/e/..." onchange="saveConfig()">
+                        </div>
+                        <div class="config-input-group">
+                            <label for="sheetUrlInput">URL de la Hoja de Google Sheets:</label>
+                            <input type="url" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/..." onchange="saveConfig()">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--motril-blue-dark);">
+                            <i class="fa-solid fa-code"></i> Código del Google Apps Script para copiar y pegar:
+                        </h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                            Copia este código en el editor de Apps Script de tu Google Sheet (Extensiones > Apps Script) y despliega como "Aplicación Web" accesible para "Cualquiera".
+                        </p>
+                        <div class="gas-code-block">
+<pre>
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var rows = [];
+  
+  // Omitimos la fila de encabezado (index 0)
+  for (var i = 1; i < data.length; i++) {
+    rows.push({
+      timestamp: data[i][0],
+      col2_herramientas: data[i][1],
+      col3_nivel_ia: data[i][2],
+      col4_competencia_digital: data[i][3],
+      col5_expectativas: data[i][4]
+    });
+  }
+  
+  return ContentService.createTextOutput(JSON.stringify(rows))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Instructions Dialog -->
+    <div id="instructionsModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-book-open" style="color: var(--motril-blue-primary);"></i> Instrucciones de Uso</h3>
+                <button class="modal-close" onclick="toggleInstructionsModal(false)">&times;</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+                Bienvenido a la aplicación de evaluación inicial en directo. Sigue estos pasos para interactuar con los datos de la formación:
+            </p>
+            <ul class="instructions-list">
+                <li class="instructions-item">
+                    <div class="instructions-step">1</div>
+                    <div class="instructions-text">
+                        <h4>Visualización en Tiempo Real</h4>
+                        <p>Los datos enviados por los participantes mediante el formulario se reflejan instantáneamente en esta interfaz gráfica.</p>
+                    </div>
+                </li>
+                <li class="instructions-item">
+                    <div class="instructions-step">2</div>
+                    <div class="instructions-text">
+                        <h4>Actualización de Datos</h4>
+                        <p>La aplicación actualiza periódicamente la información. Si deseas forzar una sincronización, pulsa el botón <strong>"Actualizar Ahora"</strong>.</p>
+                    </div>
+                </li>
+                <li class="instructions-item">
+                    <div class="instructions-step">3</div>
+                    <div class="instructions-text">
+                        <h4>Búsqueda e Interacción</h4>
+                        <p>En el Bloque 3 puedes escribir términos específicos (por ejemplo: "prompts", "canva", "dudas") para filtrar las expectativas de los alumnos.</p>
+                    </div>
+                </li>
+                <li class="instructions-item">
+                    <div class="instructions-step">4</div>
+                    <div class="instructions-text">
+                        <h4>Gestión Avanzada</h4>
+                        <p>Los organizadores pueden acceder al panel privado de administración desde la pestaña superior para exportar datos a PDF/Excel o enlazar respuestas.</p>
+                    </div>
+                </li>
+            </ul>
+            <div style="margin-top: 1.5rem; text-align: right;">
+                <button class="btn-primary" style="width: auto; padding: 0.6rem 1.4rem;" onclick="toggleInstructionsModal(false)">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projection Mode (Light Theme) -->
+    <div id="projectionModal" class="projection-overlay">
+        <div class="projection-header">
+            <div class="projection-title">
+                <i class="fa-solid fa-desktop"></i>
+                <span>PROYECCIÓN EN PANTALLA GRANDE</span>
+            </div>
+            <button class="projection-close" onclick="closeProjectionMode()" title="Cerrar (Esc)">&times;</button>
+        </div>
+
+        <div class="projection-body">
+            <button class="projection-nav-btn projection-nav-prev" onclick="prevProjectionSlide()">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="projection-slide-container">
+                <div class="projection-slide-title" id="projectionSlideTitle">Título del Gráfico</div>
+                <div class="projection-chart-wrapper" id="projectionChartWrapper">
+                    <canvas id="chartProjection"></canvas>
+                    <div id="projectionHtmlContent" style="display:none; width:100%; height:100%;"></div>
+                </div>
+            </div>
+
+            <button class="projection-nav-btn projection-nav-next" onclick="nextProjectionSlide()">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="projection-footer">
+            <div class="projection-counter" id="projectionCounter">Diapositiva 1 de 5</div>
+            <div class="projection-dots" id="projectionDots"></div>
+            <div style="font-size: 0.85rem; color: #64748b;">
+                <i class="fa-solid fa-keyboard"></i> Usa las flechas ◄ ► para navegar
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="toast-notification"></div>
+
+    <footer>
+        <p>Elaborada por <a href="https://blogsaverroes.juntadeandalucia.es/ellocodelamochila" target="_blank" rel="noopener noreferrer">El loco de la mochila</a> en 2026</p>
+    </footer>
+
+    <script>
+
+        /* =================================================================================
+           👇 ⚠️ ¡AQUÍ ES DONDE DEBES INTRODUCIR LA URL DE TU GOOGLE APPS SCRIPT! ⚠️ 👇
+           Sustituye la cadena entre comillas por tu enlace completo de Apps Script desplegado.
+           Ejemplo:
+           const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxUU8WivZQ2wriaybEC1Uta0BR0qpPCQoF0Ra8jdScR8wzlANewm7NeNAVRWi3nQOOh/exec';
+           ================================================================================= */
+        const DEFAULT_GAS_URL = ''; 
+
+        // Form and Sheet Default Links
+        const DEFAULT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfXvOnO-40lpjwwr9o3N7BLcrscQBwdjMUXMqX60WY4brxb3Q/viewform?usp=header';
+        const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1i41Nv7XBOk8FvVcJYCWg53ImmpKXMW0Bz87uoBSJEOM/edit?usp=sharing';
+
+        // App State
+        let rawData = [];
+        let chartToolsBar = null;
+        let chartToolsDoughnut = null;
+        let chartAiBar = null;
+        let chartDigitalBar = null;
+        let chartProjection = null;
+
+        // Projection state
+        let currentSlideIndex = 0;
+        const totalSlides = 5;
+
+        // Config state: Se prioriza la URL grabada en DEFAULT_GAS_URL o la de localStorage
+        let appConfig = {
+            gasUrl: DEFAULT_GAS_URL || localStorage.getItem('encuesta_gasUrl') || '',
+            formUrl: localStorage.getItem('encuesta_formUrl') || DEFAULT_FORM_URL,
+            sheetUrl: localStorage.getItem('encuesta_sheetUrl') || DEFAULT_SHEET_URL
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initInputs();
+            initCharts();
+            initKeyboardNav();
+            
+            if (appConfig.gasUrl) {
+                fetchDataFromScript();
+            } else {
+                rawData = [];
+                updateDashboardUI();
+                document.getElementById('sync-text').innerText = "Estado: Pendiente de sincronización (Introduce tu URL de Apps Script en la constante DEFAULT_GAS_URL)";
+                document.getElementById('sync-dot').classList.add('offline');
+            }
+
+            // Auto refresh polling every 15 seconds for live presentation
+            setInterval(() => {
+                if (appConfig.gasUrl) {
+                    fetchDataFromScript(false);
+                }
+            }, 15000);
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            if (toast) {
+                toast.innerText = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3500);
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('encuesta_theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            updateThemeIcon(savedTheme === 'dark');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('encuesta_theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+            updateChartTheme(isDark);
+        }
+
+        function updateThemeIcon(isDark) {
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) {
+                btn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            }
+        }
+
+        function updateChartTheme(isDark) {
+            const textColor = isDark ? '#f1f5f9' : '#1e293b';
+            const gridColor = isDark ? '#334155' : '#e2e8f0';
+
+            [chartToolsBar, chartToolsDoughnut, chartAiBar, chartDigitalBar].forEach(chart => {
+                if (chart) {
+                    if (chart.options.scales) {
+                        if (chart.options.scales.x) {
+                            chart.options.scales.x.ticks.color = textColor;
+                            if (chart.options.scales.x.grid) chart.options.scales.x.grid.color = gridColor;
+                        }
+                        if (chart.options.scales.y) {
+                            chart.options.scales.y.ticks.color = textColor;
+                            if (chart.options.scales.y.grid) chart.options.scales.y.grid.color = gridColor;
+                        }
+                    }
+                    if (chart.options.plugins && chart.options.plugins.legend) {
+                        chart.options.plugins.legend.labels.color = textColor;
+                    }
+                    chart.update();
+                }
+            });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            if (tabName === 'usuarios') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('tab-usuarios').classList.add('active');
+            } else if (tabName === 'admin') {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('tab-admin').classList.add('active');
+            }
+        }
+
+        function toggleInstructionsModal(show) {
+            const modal = document.getElementById('instructionsModal');
+            if (show) {
+                modal.classList.add('open');
+            } else {
+                modal.classList.remove('open');
+            }
+        }
+
+        function verifyPin() {
+            const inputPin = document.getElementById('adminPin').value.trim();
+            const errorElement = document.getElementById('pinError');
+            
+            if (inputPin === '1515') {
+                document.getElementById('admin-lock').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'flex';
+                errorElement.style.display = 'none';
+                document.getElementById('adminPin').value = '';
+            } else {
+                errorElement.style.display = 'block';
+            }
+        }
+
+        function lockAdmin() {
+            document.getElementById('admin-lock').style.display = 'block';
+            document.getElementById('admin-panel').style.display = 'none';
+        }
+
+        function initInputs() {
+            document.getElementById('gasUrlInput').value = appConfig.gasUrl;
+            document.getElementById('formUrlInput').value = appConfig.formUrl;
+            document.getElementById('sheetUrlInput').value = appConfig.sheetUrl;
+
+            document.getElementById('btnLinkForms').href = appConfig.formUrl;
+            document.getElementById('btnLinkSheet').href = appConfig.sheetUrl;
+        }
+
+        function saveConfig() {
+            appConfig.gasUrl = document.getElementById('gasUrlInput').value.trim() || DEFAULT_GAS_URL;
+            appConfig.formUrl = document.getElementById('formUrlInput').value.trim() || DEFAULT_FORM_URL;
+            appConfig.sheetUrl = document.getElementById('sheetUrlInput').value.trim() || DEFAULT_SHEET_URL;
+
+            localStorage.setItem('encuesta_gasUrl', appConfig.gasUrl);
+            localStorage.setItem('encuesta_formUrl', appConfig.formUrl);
+            localStorage.setItem('encuesta_sheetUrl', appConfig.sheetUrl);
+
+            document.getElementById('btnLinkForms').href = appConfig.formUrl;
+            document.getElementById('btnLinkSheet').href = appConfig.sheetUrl;
+
+            if (appConfig.gasUrl) {
+                fetchDataFromScript(true);
+            }
+        }
+
+        async function fetchDataFromScript(showStatusAlert = false) {
+            if (!appConfig.gasUrl) return;
+
+            try {
+                const response = await fetch(appConfig.gasUrl);
+                if (!response.ok) throw new Error("Error en la respuesta de la red");
+                
+                const data = await response.json();
+                
+                if (Array.isArray(data)) {
+                    rawData = data;
+                    updateDashboardUI();
+                    
+                    document.getElementById('sync-dot').classList.remove('offline');
+                    document.getElementById('sync-text').innerText = "Estado: Conectado a Google Sheets (En directo)";
+                    
+                    if (showStatusAlert) {
+                        showToast("¡Datos actualizados con éxito desde Google Sheets!");
+                    }
+                }
+            } catch (error) {
+                console.error("Error al obtener datos:", error);
+                document.getElementById('sync-dot').classList.add('offline');
+                document.getElementById('sync-text').innerText = "Estado: Error de conexión con Google Sheets";
+            }
+        }
+
+        function updateDashboardUI() {
+            document.getElementById('response-count').innerText = `Respuestas: ${rawData.length}`;
+            
+            updateBlock1();
+            updateBlock2();
+            updateBlock3();
+        }
+
+        function updateBlock1() {
+            const toolCounts = {};
+            const standardTools = ['ChatGPT', 'Gemini', 'Claude', 'Copilot', 'Canva AI', 'Midjourney', 'Gamma', 'Perplexity'];
+
+            rawData.forEach(row => {
+                const rawTools = String(row.col2_herramientas || '');
+                standardTools.forEach(tool => {
+                    if (new RegExp(tool, 'i').test(rawTools)) {
+                        toolCounts[tool] = (toolCounts[tool] || 0) + 1;
+                    }
+                });
+
+                const parts = rawTools.split(/[,;\n]/);
+                parts.forEach(pt => {
+                    const cleaned = pt.trim();
+                    if (cleaned.length > 2 && !standardTools.some(st => new RegExp(st, 'i').test(cleaned))) {
+                        toolCounts[cleaned] = (toolCounts[cleaned] || 0) + 1;
+                    }
+                });
+            });
+
+            const sortedTools = Object.entries(toolCounts).sort((a, b) => b[1] - a[1]);
+            const labels = sortedTools.map(item => item[0]);
+            const values = sortedTools.map(item => item[1]);
+
+            const vibrantPalette = [
+                '#0077c8', '#10b981', '#f59e0b', '#8b5cf6', 
+                '#ec4899', '#3b82f6', '#14b8a6', '#f97316'
+            ];
+
+            chartToolsBar.data.labels = labels.slice(0, 8);
+            chartToolsBar.data.datasets[0].data = values.slice(0, 8);
+            chartToolsBar.data.datasets[0].backgroundColor = vibrantPalette.slice(0, labels.slice(0, 8).length);
+            chartToolsBar.update();
+
+            chartToolsDoughnut.data.labels = labels.slice(0, 5);
+            chartToolsDoughnut.data.datasets[0].data = values.slice(0, 5);
+            chartToolsDoughnut.update();
+
+            const cloudContainer = document.getElementById('toolsCloudContainer');
+            cloudContainer.innerHTML = '';
+
+            if (sortedTools.length === 0) {
+                cloudContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Esperando respuestas para generar la nube de herramientas...</p>`;
+            } else {
+                sortedTools.forEach(([tool, count]) => {
+                    const tag = document.createElement('div');
+                    tag.className = 'tool-tag';
+                    tag.innerHTML = `<i class="fa-solid fa-robot"></i> ${tool} <span class="count">${count}</span>`;
+                    cloudContainer.appendChild(tag);
+                });
+            }
+        }
+
+        function updateBlock2() {
+            let sumIA = 0;
+            let sumDigital = 0;
+            let validCount = 0;
+
+            const iaDistribution = new Array(11).fill(0);
+            const digitalDistribution = new Array(11).fill(0);
+
+            rawData.forEach(row => {
+                const valIA = parseFloat(row.col3_nivel_ia);
+                const valDigital = parseFloat(row.col4_competencia_digital);
+
+                if (!isNaN(valIA) && !isNaN(valDigital)) {
+                    sumIA += valIA;
+                    sumDigital += valDigital;
+                    validCount++;
+
+                    const roundedIA = Math.max(0, Math.min(10, Math.round(valIA)));
+                    const roundedDigital = Math.max(0, Math.min(10, Math.round(valDigital)));
+
+                    iaDistribution[roundedIA]++;
+                    digitalDistribution[roundedDigital]++;
+                }
+            });
+
+            const avgIA = validCount ? (sumIA / validCount).toFixed(1) : "0.0";
+            const avgDigital = validCount ? (sumDigital / validCount).toFixed(1) : "0.0";
+            const gap = validCount ? Math.abs(avgDigital - avgIA).toFixed(1) : "0.0";
+
+            document.getElementById('kpi-ai-avg').innerText = avgIA;
+            document.getElementById('kpi-digital-avg').innerText = avgDigital;
+            document.getElementById('kpi-gap').innerText = gap;
+
+            chartAiBar.data.datasets[0].data = iaDistribution;
+            chartAiBar.update();
+
+            chartDigitalBar.data.datasets[0].data = digitalDistribution;
+            chartDigitalBar.update();
+        }
+
+        function updateBlock3() {
+            filterExpectations();
+        }
+
+        function filterExpectations() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('feedbackGrid');
+            grid.innerHTML = '';
+
+            const filtered = rawData.filter(row => {
+                const text = String(row.col5_expectativas || '').toLowerCase();
+                return text.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron respuestas para mostrar.</p>`;
+                return;
+            }
+
+            filtered.forEach((row, idx) => {
+                const card = document.createElement('div');
+                card.className = 'feedback-card';
+                card.innerHTML = `
+                    <div class="feedback-text">
+                        <i class="fa-solid fa-quote-left" style="color: var(--motril-blue-soft); margin-right: 0.4rem;"></i>
+                        ${escapeHtml(row.col5_expectativas || 'Sin respuesta escrita')}
+                    </div>
+                    <div class="feedback-meta">
+                        <span><i class="fa-solid fa-user-check"></i> Participante #${idx + 1}</span>
+                        <span><i class="fa-regular fa-clock"></i> ${formatTimestamp(row.timestamp)}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openProjectionMode() {
+            const modal = document.getElementById('projectionModal');
+            modal.classList.add('active');
+            currentSlideIndex = 0;
+            renderProjectionDots();
+            renderProjectionSlide();
+        }
+
+        function closeProjectionMode() {
+            const modal = document.getElementById('projectionModal');
+            modal.classList.remove('active');
+        }
+
+        function renderProjectionDots() {
+            const container = document.getElementById('projectionDots');
+            container.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === currentSlideIndex ? 'active' : ''}`;
+                dot.onclick = () => {
+                    currentSlideIndex = i;
+                    renderProjectionSlide();
+                };
+                container.appendChild(dot);
+            }
+        }
+
+        function nextProjectionSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            renderProjectionSlide();
+        }
+
+        function prevProjectionSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            renderProjectionSlide();
+        }
+
+        function initKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('projectionModal');
+                if (modal.classList.contains('active')) {
+                    if (e.key === 'ArrowRight' || e.key === 'Space') {
+                        nextProjectionSlide();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevProjectionSlide();
+                    } else if (e.key === 'Escape') {
+                        closeProjectionMode();
+                    }
+                }
+            });
+        }
+
+        function renderProjectionSlide() {
+            renderProjectionDots();
+            document.getElementById('projectionCounter').innerText = `Diapositiva ${currentSlideIndex + 1} de ${totalSlides}`;
+
+            const canvas = document.getElementById('chartProjection');
+            const htmlContent = document.getElementById('projectionHtmlContent');
+            const titleEl = document.getElementById('projectionSlideTitle');
+
+            if (chartProjection) {
+                chartProjection.destroy();
+            }
+
+            canvas.style.display = 'block';
+            htmlContent.style.display = 'none';
+
+            const ctx = canvas.getContext('2d');
+
+            if (currentSlideIndex === 0) {
+                titleEl.innerText = "Herramientas de IA más Utilizadas";
+                chartProjection = new Chart(ctx, {
+                    type: 'bar',
+                    data: JSON.parse(JSON.stringify(chartToolsBar.data)),
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Frecuencia de Uso entre Alumnos', color: '#005691', font: { size: 18 } }
+                        },
+                        scales: {
+                            y: { ticks: { color: '#1e293b', font: { size: 14 } }, grid: { color: '#e2e8f0' } },
+                            x: { ticks: { color: '#1e293b', font: { size: 14 } }, grid: { display: false } }
+                        }
+                    }
+                });
+            } else if (currentSlideIndex === 1) {
+                titleEl.innerText = "Distribución de Herramientas Destacadas";
+                chartProjection = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: JSON.parse(JSON.stringify(chartToolsDoughnut.data)),
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#1e293b', font: { size: 16 } } }
+                        }
+                    }
+                });
+            } else if (currentSlideIndex === 2) {
+                titleEl.innerText = "Resumen de Conocimientos y Competencia Digital";
+                canvas.style.display = 'none';
+                htmlContent.style.display = 'flex';
+                
+                const avgIA = document.getElementById('kpi-ai-avg').innerText;
+                const avgDigital = document.getElementById('kpi-digital-avg').innerText;
+                const gap = document.getElementById('kpi-gap').innerText;
+
+                htmlContent.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; width: 100%; height: 100%; align-items: center;">
+                        <div style="background: #f0f7ff; padding: 2rem; border-radius: 16px; border: 1px solid #b8deff; text-align: center;">
+                            <div style="font-size: 1.1rem; color: #005691; margin-bottom: 0.5rem; font-weight:700;">NIVEL IA MEDIO</div>
+                            <div style="font-size: 3.5rem; font-weight: 800; color: #0077c8;">${avgIA}</div>
+                            <div style="font-size: 0.9rem; color: #64748b; margin-top: 0.5rem;">Escala de 0 a 10</div>
+                        </div>
+                        <div style="background: #f0fdf4; padding: 2rem; border-radius: 16px; border: 1px solid #bbf7d0; text-align: center;">
+                            <div style="font-size: 1.1rem; color: #166534; margin-bottom: 0.5rem; font-weight:700;">COMPETENCIA DIGITAL</div>
+                            <div style="font-size: 3.5rem; font-weight: 800; color: #10b981;">${avgDigital}</div>
+                            <div style="font-size: 0.9rem; color: #64748b; margin-top: 0.5rem;">Escala de 0 a 10</div>
+                        </div>
+                        <div style="background: #fffbeb; padding: 2rem; border-radius: 16px; border: 1px solid #fde68a; text-align: center;">
+                            <div style="font-size: 1.1rem; color: #92400e; margin-bottom: 0.5rem; font-weight:700;">BRECHA DIGITAL / IA</div>
+                            <div style="font-size: 3.5rem; font-weight: 800; color: #f59e0b;">${gap}</div>
+                            <div style="font-size: 0.9rem; color: #64748b; margin-top: 0.5rem;">Diferencia de Medias</div>
+                        </div>
+                    </div>
+                `;
+            } else if (currentSlideIndex === 3) {
+                titleEl.innerText = "Distribución del Nivel de IA (0 a 10)";
+                chartProjection = new Chart(ctx, {
+                    type: 'bar',
+                    data: JSON.parse(JSON.stringify(chartAiBar.data)),
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { ticks: { color: '#1e293b', font: { size: 14 } }, grid: { color: '#e2e8f0' } },
+                            x: { ticks: { color: '#1e293b', font: { size: 14 } }, grid: { display: false }, title: { display: true, text: 'Puntuación (0 al 10)', color: '#8b5cf6', font: { size: 16 } } }
+                        }
+                    }
+                });
+            } else if (currentSlideIndex === 4) {
+                titleEl.innerText = "Distribución de Competencia Digital (0 a 10)";
+                chartProjection = new Chart(ctx, {
+                    type: 'bar',
+                    data: JSON.parse(JSON.stringify(chartDigitalBar.data)),
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { ticks: { color: '#1e293b', font: { size: 14 } }, grid: { color: '#e2e8f0' } },
+                            x: { ticks: { color: '#1e293b', font: { size: 14 } }, grid: { display: false }, title: { display: true, text: 'Puntuación (0 al 10)', color: '#10b981', font: { size: 16 } } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatTimestamp(ts) {
+            if (!ts) return 'Reciente';
+            const date = new Date(ts);
+            return isNaN(date.getTime()) ? String(ts) : date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function initCharts() {
+            const ctx1 = document.getElementById('chartToolsBar').getContext('2d');
+            chartToolsBar = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Usuarios',
+                        data: [],
+                        backgroundColor: [],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('chartToolsDoughnut').getContext('2d');
+            chartToolsDoughnut = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: ['#0077c8', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            const scale0to10Labels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+
+            const ctxAi = document.getElementById('chartAiBar').getContext('2d');
+            chartAiBar = new Chart(ctxAi, {
+                type: 'bar',
+                data: {
+                    labels: scale0to10Labels,
+                    datasets: [{
+                        label: 'Nº de Alumnos',
+                        data: new Array(11).fill(0),
+                        backgroundColor: '#8b5cf6',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } },
+                        x: { title: { display: true, text: 'Nivel (0 a 10)' } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            const ctxDigital = document.getElementById('chartDigitalBar').getContext('2d');
+            chartDigitalBar = new Chart(ctxDigital, {
+                type: 'bar',
+                data: {
+                    labels: scale0to10Labels,
+                    datasets: [{
+                        label: 'Nº de Alumnos',
+                        data: new Array(11).fill(0),
+                        backgroundColor: '#10b981',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } },
+                        x: { title: { display: true, text: 'Nivel (0 a 10)' } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        async function exportToPDF() {
+            if (!rawData || rawData.length === 0) {
+                showToast("No existen datos para exportar.");
+                return;
+            }
+
+            const { jsPDF } = window.jspdf || {};
+            if (!jsPDF) {
+                showToast("Librería jsPDF no disponible.");
+                return;
+            }
+
+            const pdf = new jsPDF({
+                orientation: "portrait",
+                unit: "mm",
+                format: "a4"
+            });
+
+            const total = rawData.length;
+            const avgAi = document.getElementById('kpi-ai-avg') ? document.getElementById('kpi-ai-avg').innerText : "0.0";
+            const avgDigital = document.getElementById('kpi-digital-avg') ? document.getElementById('kpi-digital-avg').innerText : "0.0";
+            const gap = document.getElementById('kpi-gap') ? document.getElementById('kpi-gap').innerText : "0.0";
+            const expectativas = rawData.map(r => r.col5_expectativas).filter(Boolean);
+
+            /* ======================================
+               ENCABEZADO / PORTADA
+               ====================================== */
+            pdf.setFillColor(0, 119, 200);
+            pdf.rect(0, 0, 210, 32, 'F');
+
+            pdf.setTextColor(255, 255, 255);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(20);
+            pdf.text("INFORME DE EVALUACIÓN INICIAL", 105, 18, { align: "center" });
+            
+            pdf.setFontSize(10);
+            pdf.setFont("helvetica", "normal");
+            pdf.text("Formación en Inteligencia Artificial | Datos en Directo", 105, 26, { align: "center" });
+
+            let y = 42;
+
+            // Datos de Sesión
+            pdf.setTextColor(30, 41, 59);
+            pdf.setFontSize(11);
+            pdf.setFont("helvetica", "bold");
+            pdf.text(`Fecha de informe: ${new Date().toLocaleDateString('es-ES')} ${new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'})}`, 15, y);
+            pdf.text(`Total de Participantes: ${total}`, 140, y);
+
+            y += 10;
+            pdf.setDrawColor(219, 234, 254);
+            pdf.setLineWidth(0.5);
+            pdf.line(15, y, 195, y);
+
+            /* ======================================
+               BLOQUE 2: AUTOEVALUACIÓN DE CONOCIMIENTOS (SECCIÓN 2 COMPLETA)
+               ====================================== */
+            y += 10;
+            pdf.setFillColor(240, 247, 255);
+            pdf.roundedRect(15, y, 180, 8, 2, 2, 'F');
+            
+            pdf.setTextColor(0, 86, 145);
+            pdf.setFontSize(11);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("SECCIÓN 2: AUTOEVALUACIÓN DE CONOCIMIENTOS PREVIOS Y COMPETENCIA DIGITAL", 18, y + 5.5);
+
+            y += 14;
+
+            // Tarjetas KPI (Promedio IA, Promedio Digital, Brecha)
+            const cardWidth = 56;
+            const cardHeight = 22;
+
+            // KPI 1: Promedio IA
+            pdf.setFillColor(248, 250, 252);
+            pdf.setDrawColor(139, 92, 246);
+            pdf.roundedRect(15, y, cardWidth, cardHeight, 2, 2, 'FD');
+            pdf.setTextColor(100, 116, 139);
+            pdf.setFontSize(8);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("PROMEDIO CONOCIMIENTO IA", 15 + cardWidth/2, y + 6, { align: "center" });
+            pdf.setTextColor(139, 92, 246);
+            pdf.setFontSize(16);
+            pdf.text(`${avgAi} / 10`, 15 + cardWidth/2, y + 16, { align: "center" });
+
+            // KPI 2: Promedio Digital
+            pdf.setDrawColor(16, 185, 129);
+            pdf.roundedRect(77, y, cardWidth, cardHeight, 2, 2, 'FD');
+            pdf.setTextColor(100, 116, 139);
+            pdf.setFontSize(8);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("PROMEDIO COMP. DIGITAL", 77 + cardWidth/2, y + 6, { align: "center" });
+            pdf.setTextColor(16, 185, 129);
+            pdf.setFontSize(16);
+            pdf.text(`${avgDigital} / 10`, 77 + cardWidth/2, y + 16, { align: "center" });
+
+            // KPI 3: Brecha Digital / IA
+            pdf.setDrawColor(245, 158, 11);
+            pdf.roundedRect(139, y, cardWidth, cardHeight, 2, 2, 'FD');
+            pdf.setTextColor(100, 116, 139);
+            pdf.setFontSize(8);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("BRECHA DIGITAL / IA", 139 + cardWidth/2, y + 6, { align: "center" });
+            pdf.setTextColor(245, 158, 11);
+            pdf.setFontSize(16);
+            pdf.text(`${gap}`, 139 + cardWidth/2, y + 16, { align: "center" });
+
+            y += cardHeight + 10;
+
+            // Tabla Detallada de Distribución de Escala (0 a 10)
+            pdf.setTextColor(0, 86, 145);
+            pdf.setFontSize(10);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("Distribución de Frecuencias por Nivel (Escala 0 a 10):", 15, y);
+
+            y += 5;
+            
+            // Header Tabla
+            const colWidth = 13.5;
+            const startX = 15;
+            
+            pdf.setFillColor(0, 119, 200);
+            pdf.rect(startX, y, 180, 6, 'F');
+            pdf.setTextColor(255, 255, 255);
+            pdf.setFontSize(7.5);
+            pdf.text("Puntuación", startX + 12, y + 4.2);
+            for(let i = 0; i <= 10; i++) {
+                pdf.text(`${i}`, startX + 32 + (i * colWidth), y + 4.2, { align: "center" });
+            }
+
+            y += 6;
+            // Fila Nivel IA
+            pdf.setFillColor(245, 243, 255);
+            pdf.rect(startX, y, 180, 6, 'F');
+            pdf.setTextColor(109, 40, 217);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("Nivel IA", startX + 2, y + 4.2);
+            
+            const aiData = chartAiBar ? chartAiBar.data.datasets[0].data : new Array(11).fill(0);
+            const digitalData = chartDigitalBar ? chartDigitalBar.data.datasets[0].data : new Array(11).fill(0);
+
+            pdf.setFont("helvetica", "normal");
+            pdf.setTextColor(30, 41, 59);
+            for(let i = 0; i <= 10; i++) {
+                pdf.text(`${aiData[i] || 0}`, startX + 32 + (i * colWidth), y + 4.2, { align: "center" });
+            }
+
+            y += 6;
+            // Fila Competencia Digital
+            pdf.setFillColor(236, 253, 245);
+            pdf.rect(startX, y, 180, 6, 'F');
+            pdf.setTextColor(4, 120, 87);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("Comp. Digital", startX + 2, y + 4.2);
+            
+            pdf.setFont("helvetica", "normal");
+            pdf.setTextColor(30, 41, 59);
+            for(let i = 0; i <= 10; i++) {
+                pdf.text(`${digitalData[i] || 0}`, startX + 32 + (i * colWidth), y + 4.2, { align: "center" });
+            }
+
+            y += 12;
+
+            // Captura de Gráficos de la Sección 2 en imagen
+            try {
+                const chartAiCanvas = document.getElementById('chartAiBar');
+                const chartDigitalCanvas = document.getElementById('chartDigitalBar');
+                
+                if (chartAiCanvas && chartDigitalCanvas) {
+                    const imgAi = chartAiCanvas.toDataURL('image/png', 1.0);
+                    const imgDigital = chartDigitalCanvas.toDataURL('image/png', 1.0);
+
+                    pdf.addImage(imgAi, 'PNG', 15, y, 86, 48);
+                    pdf.addImage(imgDigital, 'PNG', 108, y, 86, 48);
+                    y += 52;
+                }
+            } catch (e) {
+                console.log("Error al incluir imágenes de gráficos de la Sección 2:", e);
+            }
+
+            /* ======================================
+               PÁGINA 2: SECCIÓN 1 (HERRAMIENTAS) Y SECCIÓN 3 (EXPECTATIVAS)
+               ====================================== */
+            pdf.addPage();
+            let y2 = 20;
+
+            // SECCIÓN 1: HERRAMIENTAS
+            pdf.setFillColor(240, 247, 255);
+            pdf.roundedRect(15, y2, 180, 8, 2, 2, 'F');
+            pdf.setTextColor(0, 86, 145);
+            pdf.setFontSize(11);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("SECCIÓN 1: USO DE LA IA EN EL DÍA A DÍA", 18, y2 + 5.5);
+
+            y2 += 12;
+
+            try {
+                const chartToolsCanvas = document.getElementById('chartToolsBar');
+                if (chartToolsCanvas) {
+                    const imgTools = chartToolsCanvas.toDataURL('image/png', 1.0);
+                    pdf.addImage(imgTools, 'PNG', 15, y2, 180, 65);
+                    y2 += 72;
+                }
+            } catch (e) {
+                console.log("Error al renderizar gráfico de herramientas:", e);
+            }
+
+            // SECCIÓN 3: EXPECTATIVAS
+            pdf.setFillColor(240, 247, 255);
+            pdf.roundedRect(15, y2, 180, 8, 2, 2, 'F');
+            pdf.setTextColor(0, 86, 145);
+            pdf.setFontSize(11);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("SECCIÓN 3: EXPECTATIVAS PREVIAS Y PROPUESTAS", 18, y2 + 5.5);
+
+            y2 += 14;
+            pdf.setTextColor(30, 41, 59);
+            pdf.setFontSize(9.5);
+            pdf.setFont("helvetica", "normal");
+
+            if (expectativas.length === 0) {
+                pdf.text("No se han registrado propuestas o expectativas por escrito.", 15, y2);
+            } else {
+                expectativas.forEach((exp, index) => {
+                    const lines = pdf.splitTextToSize(`${index + 1}. ${exp}`, 175);
+
+                    if (y2 + (lines.length * 4.5) > 275) {
+                        pdf.addPage();
+                        y2 = 20;
+                    }
+
+                    pdf.text(lines, 15, y2);
+                    y2 += (lines.length * 4.5) + 3;
+                });
+            }
+
+            /* ======================================
+               PIE DE PÁGINA Y NUMERACIÓN
+               ====================================== */
+            const pages = pdf.getNumberOfPages();
+            for (let i = 1; i <= pages; i++) {
+                pdf.setPage(i);
+                pdf.setFontSize(8);
+                pdf.setTextColor(100, 116, 139);
+                pdf.text(`Página ${i} de ${pages}`, 105, 290, { align: "center" });
+                pdf.text("El loco de la mochila", 195, 290, { align: "right" });
+            }
+
+            pdf.save(`Informe_Evaluacion_Inicial_${new Date().toISOString().slice(0, 10)}.pdf`);
+            showToast("Informe PDF generado con todos los datos de la Sección 2.");
+        }
+
+        function exportToExcel() {
+            if (rawData.length === 0) {
+                showToast("No hay datos disponibles para exportar.");
+                return;
+            }
+
+            const exportData = rawData.map((row, idx) => ({
+                "Nº": idx + 1,
+                "Marca Temporal": row.timestamp || '',
+                "Herramientas IA": row.col2_herramientas || '',
+                "Nivel IA (0-10)": row.col3_nivel_ia || '',
+                "Competencia Digital (0-10)": row.col4_competencia_digital || '',
+                "Expectativas y Propuestas": row.col5_expectativas || ''
+            }));
+
+            const worksheet = XLSX.utils.json_to_sheet(exportData);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Respuestas Encuesta");
+
+            XLSX.writeFile(workbook, "Resultados_Encuesta_Inicial.xlsx");
+            showToast("Excel exportado correctamente.");
+        }
+    </script>
+</body>
+</html>
