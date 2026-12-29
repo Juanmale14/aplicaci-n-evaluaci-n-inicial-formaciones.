@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Encuesta de Evaluación Inicial - Formación IA</title>
-    
+
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- External Libraries for Charts, Excel & PDF Export -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -30,7 +30,7 @@
             --text-main: #1e293b;
             --text-muted: #64748b;
             --border-color: #dbeafe;
-            
+
             --shadow-sm: 0 2px 8px rgba(0, 119, 200, 0.06);
             --shadow-md: 0 8px 24px rgba(0, 119, 200, 0.12);
             --radius-lg: 16px;
@@ -199,7 +199,7 @@
             transform: translateY(-1px);
         }
 
-        /* */
+        /* Projection Overlay */
         .projection-overlay {
             position: fixed;
             top: 0;
@@ -265,43 +265,164 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem 0;
+            padding: 1.5rem 4.5rem;
             position: relative;
+            min-height: 0;
         }
 
         .projection-slide-container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1140px;
             height: 100%;
-            max-height: 65vh;
+            max-height: 70vh;
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 20px;
-            padding: 2rem;
+            padding: 1.8rem 2.2rem;
             box-shadow: 0 20px 40px rgba(0, 119, 200, 0.08);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             position: relative;
+            overflow: hidden;
         }
 
         .projection-slide-title {
             font-size: 1.5rem;
             font-weight: 800;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
             text-align: center;
             color: #005691;
+            flex-shrink: 0;
         }
 
         .projection-chart-wrapper {
             position: relative;
             width: 100%;
-            height: 100%;
-            max-height: 480px;
+            flex: 1;
+            min-height: 0;
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        /* Estilos específicos para el apartado 3 en Modo Proyección con bocadillos paginados */
+        .projection-bubbles-shell {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 0;
+        }
+
+        .projection-bubbles-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.65rem 1rem;
+            background: #f0f7ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .projection-page-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .projection-page-btn {
+            background: #0077c8;
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .projection-page-btn:hover:not(:disabled) {
+            background: #005691;
+        }
+
+        .projection-page-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .projection-bubbles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+            align-content: start;
+            overflow-y: auto;
+            padding: 0.35rem 0.4rem 0.8rem;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: #f8fbff;
+            border: 2px solid #b8deff;
+            border-radius: 18px;
+            padding: 1.2rem 1.35rem;
+            box-shadow: 0 8px 18px rgba(0, 119, 200, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.9rem;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            left: 28px;
+            border-width: 13px 13px 0 13px;
+            border-style: solid;
+            border-color: #b8deff transparent transparent transparent;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            border-width: 11px 11px 0 11px;
+            border-style: solid;
+            border-color: #f8fbff transparent transparent transparent;
+            z-index: 1;
+        }
+
+        .speech-bubble-text {
+            font-size: 1.08rem;
+            line-height: 1.55;
+            color: #1e293b;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .speech-bubble-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #005691;
+            font-weight: 700;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 0.55rem;
         }
 
         .projection-nav-btn {
@@ -552,9 +673,38 @@
         .chart-container {
             position: relative;
             width: 100%;
-            height: 280px;
+            height: 290px;
             display: flex;
             justify-content: center;
+        }
+
+        .category-legend-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.9rem;
+            width: 100%;
+        }
+
+        .category-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.28rem 0.7rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .category-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
         }
 
         .tools-cloud {
@@ -1072,6 +1222,14 @@
                 width: 100%;
                 justify-content: flex-start;
             }
+
+            .projection-body {
+                padding: 1rem 3.2rem;
+            }
+
+            .projection-bubbles-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -1143,9 +1301,12 @@
                         </div>
                     </div>
                     <div class="chart-card">
-                        <h4>Distribución de Categorías</h4>
+                        <h4>Distribución de Categorías (% por herramienta)</h4>
                         <div class="chart-container">
                             <canvas id="chartToolsDoughnut"></canvas>
+                        </div>
+                        <div class="category-legend-list" id="categoryLegendList">
+                            <!-- Dynamic percentage badges -->
                         </div>
                     </div>
                 </div>
@@ -1254,9 +1415,14 @@
                     <div class="admin-action-card">
                         <h3><i class="fa-solid fa-pen-to-square" style="color: var(--motril-blue-primary);"></i> Formulario de Encuesta</h3>
                         <p>Acceso directo al formulario para ser compartido con los alumnos participantes.</p>
-                        <a id="btnLinkForms" href="https://docs.google.com/forms/d/e/1FAIpQLSfXvOnO-40lpjwwr9o3N7BLcrscQBwdjMUXMqX60WY4brxb3Q/viewform?usp=header" target="_blank" class="btn-secondary">
-                            <i class="fa-solid fa-external-link"></i> Abrir Formulario
-                        </a>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                            <a id="btnLinkForms" href="https://docs.google.com/forms/d/e/1FAIpQLSfXvOnO-40lpjwwr9o3N7BLcrscQBwdjMUXMqX60WY4brxb3Q/viewform?usp=header" target="_blank" class="btn-secondary" style="flex: 1 1 160px;">
+                                <i class="fa-solid fa-external-link"></i> Abrir Formulario
+                            </a>
+                            <button type="button" onclick="copyFormUrl()" class="btn-secondary" style="flex: 1 1 140px; background: var(--motril-blue-light); border-color: var(--motril-blue-primary);">
+                                <i class="fa-solid fa-copy"></i> Copiar enlace
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Enlace Base de Datos -->
@@ -1295,7 +1461,7 @@
                     </div>
 
                     <div class="config-input-group">
-                        <label for="gasUrlInput">URL de la Web App de Apps Script (Google Sheet JSON):</label>
+                        <label for="gasUrlInput">URL de la Web App de Apps Script (Forzada en código):</label>
                         <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" onchange="saveConfig()">
                     </div>
 
@@ -1323,7 +1489,7 @@ function doGet() {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   var data = sheet.getDataRange().getValues();
   var rows = [];
-  
+
   // Omitimos la fila de encabezado (index 0)
   for (var i = 1; i < data.length; i++) {
     rows.push({
@@ -1334,7 +1500,7 @@ function doGet() {
       col5_expectativas: data[i][4]
     });
   }
-  
+
   return ContentService.createTextOutput(JSON.stringify(rows))
     .setMimeType(ContentService.MimeType.JSON);
 }
@@ -1421,7 +1587,7 @@ function doGet() {
         </div>
 
         <div class="projection-footer">
-            <div class="projection-counter" id="projectionCounter">Diapositiva 1 de 5</div>
+            <div class="projection-counter" id="projectionCounter">Diapositiva 1 de 6</div>
             <div class="projection-dots" id="projectionDots"></div>
             <div style="font-size: 0.85rem; color: #64748b;">
                 <i class="fa-solid fa-keyboard"></i> Usa las flechas ◄ ► para navegar
@@ -1436,14 +1602,10 @@ function doGet() {
     </footer>
 
     <script>
-
         /* =================================================================================
-           👇 ⚠️ ¡AQUÍ ES DONDE DEBES INTRODUCIR LA URL DE TU GOOGLE APPS SCRIPT! ⚠️ 👇
-           Sustituye la cadena entre comillas por tu enlace completo de Apps Script desplegado.
-           Ejemplo:
-           const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxUU8WivZQ2wriaybEC1Uta0BR0qpPCQoF0Ra8jdScR8wzlANewm7NeNAVRWi3nQOOh/exec';
+           URL de Google Apps Script forzada directamente en el código de la aplicación
            ================================================================================= */
-        const DEFAULT_GAS_URL = ''; 
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxUU8WivZQ2wriaybEC1Uta0BR0qpPCQoF0Ra8jdScR8wzlANewm7NeNAVRWi3nQOOh/exec';
 
         // Form and Sheet Default Links
         const DEFAULT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfXvOnO-40lpjwwr9o3N7BLcrscQBwdjMUXMqX60WY4brxb3Q/viewform?usp=header';
@@ -1457,37 +1619,66 @@ function doGet() {
         let chartDigitalBar = null;
         let chartProjection = null;
 
-        // Projection state
+        // Projection state (6 diapositivas: incluye apartado 3 con bocadillos paginados)
         let currentSlideIndex = 0;
-        const totalSlides = 5;
+        const totalSlides = 6;
+        let projectionBubblePage = 0;
+        const PROJECTION_BUBBLES_PER_PAGE = 4;
 
-        // Config state: Se prioriza la URL grabada en DEFAULT_GAS_URL o la de localStorage
+        // Plugin de Chart.js para dibujar porcentajes directamente en el gráfico de Distribución de Categorías
+        const doughnutPercentPlugin = {
+            id: 'doughnutPercentPlugin',
+            afterDatasetsDraw(chart, args, pluginOptions) {
+                if (chart.config.type !== 'doughnut') return;
+                const { ctx, data } = chart;
+                const dataset = data.datasets[0];
+                if (!dataset || !Array.isArray(dataset.data)) return;
+
+                const total = dataset.data.reduce((acc, val) => acc + (Number(val) || 0), 0);
+                if (total <= 0) return;
+
+                const meta = chart.getDatasetMeta(0);
+                const fontSize = (pluginOptions && pluginOptions.fontSize) || 12;
+
+                ctx.save();
+                meta.data.forEach((arc, index) => {
+                    const value = Number(dataset.data[index] || 0);
+                    const pct = (value / total) * 100;
+                    if (pct < 4) return; // Evita solapamientos en porciones minúsculas
+
+                    const pos = arc.tooltipPosition();
+                    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowColor = 'rgba(15, 23, 42, 0.55)';
+                    ctx.shadowBlur = 4;
+                    ctx.fillText(`${pct.toFixed(1)}%`, pos.x, pos.y);
+                });
+                ctx.restore();
+            }
+        };
+        Chart.register(doughnutPercentPlugin);
+
+        // Se fuerza siempre DEFAULT_GAS_URL en la conexión de la aplicación
         let appConfig = {
-            gasUrl: DEFAULT_GAS_URL || localStorage.getItem('encuesta_gasUrl') || '',
+            gasUrl: DEFAULT_GAS_URL,
             formUrl: localStorage.getItem('encuesta_formUrl') || DEFAULT_FORM_URL,
             sheetUrl: localStorage.getItem('encuesta_sheetUrl') || DEFAULT_SHEET_URL
         };
+        localStorage.setItem('encuesta_gasUrl', DEFAULT_GAS_URL);
 
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
             initInputs();
             initCharts();
             initKeyboardNav();
-            
-            if (appConfig.gasUrl) {
-                fetchDataFromScript();
-            } else {
-                rawData = [];
-                updateDashboardUI();
-                document.getElementById('sync-text').innerText = "Estado: Pendiente de sincronización (Introduce tu URL de Apps Script en la constante DEFAULT_GAS_URL)";
-                document.getElementById('sync-dot').classList.add('offline');
-            }
+
+            fetchDataFromScript(false);
 
             // Auto refresh polling every 15 seconds for live presentation
             setInterval(() => {
-                if (appConfig.gasUrl) {
-                    fetchDataFromScript(false);
-                }
+                fetchDataFromScript(false);
             }, 15000);
         });
 
@@ -1574,7 +1765,7 @@ function doGet() {
         function verifyPin() {
             const inputPin = document.getElementById('adminPin').value.trim();
             const errorElement = document.getElementById('pinError');
-            
+
             if (inputPin === '1515') {
                 document.getElementById('admin-lock').style.display = 'none';
                 document.getElementById('admin-panel').style.display = 'flex';
@@ -1590,8 +1781,35 @@ function doGet() {
             document.getElementById('admin-panel').style.display = 'none';
         }
 
+        function copyFormUrl() {
+            const urlToCopy = appConfig.formUrl || document.getElementById('btnLinkForms')?.href || DEFAULT_FORM_URL;
+            let copied = false;
+
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = urlToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, urlToCopy.length);
+                copied = document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            } catch (e) {
+                copied = false;
+            }
+
+            if (copied) {
+                showToast("Enlace del formulario copiado al portapapeles.");
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(urlToCopy)
+                    .then(() => showToast("Enlace del formulario copiado al portapapeles."))
+                    .catch(() => showToast("No se pudo copiar automáticamente el enlace."));
+            } else {
+                showToast("No se pudo copiar automáticamente el enlace.");
+            }
+        }
+
         function initInputs() {
-            document.getElementById('gasUrlInput').value = appConfig.gasUrl;
+            document.getElementById('gasUrlInput').value = DEFAULT_GAS_URL;
             document.getElementById('formUrlInput').value = appConfig.formUrl;
             document.getElementById('sheetUrlInput').value = appConfig.sheetUrl;
 
@@ -1600,38 +1818,44 @@ function doGet() {
         }
 
         function saveConfig() {
-            appConfig.gasUrl = document.getElementById('gasUrlInput').value.trim() || DEFAULT_GAS_URL;
+            // Se fuerza la conexión a DEFAULT_GAS_URL en el código de la aplicación
+            appConfig.gasUrl = DEFAULT_GAS_URL;
+            document.getElementById('gasUrlInput').value = DEFAULT_GAS_URL;
+            localStorage.setItem('encuesta_gasUrl', DEFAULT_GAS_URL);
+
             appConfig.formUrl = document.getElementById('formUrlInput').value.trim() || DEFAULT_FORM_URL;
             appConfig.sheetUrl = document.getElementById('sheetUrlInput').value.trim() || DEFAULT_SHEET_URL;
 
-            localStorage.setItem('encuesta_gasUrl', appConfig.gasUrl);
             localStorage.setItem('encuesta_formUrl', appConfig.formUrl);
             localStorage.setItem('encuesta_sheetUrl', appConfig.sheetUrl);
 
             document.getElementById('btnLinkForms').href = appConfig.formUrl;
             document.getElementById('btnLinkSheet').href = appConfig.sheetUrl;
 
-            if (appConfig.gasUrl) {
-                fetchDataFromScript(true);
-            }
+            fetchDataFromScript(true);
         }
 
         async function fetchDataFromScript(showStatusAlert = false) {
-            if (!appConfig.gasUrl) return;
+            const targetUrl = DEFAULT_GAS_URL;
+            appConfig.gasUrl = targetUrl;
 
             try {
-                const response = await fetch(appConfig.gasUrl);
+                const separator = targetUrl.includes('?') ? '&' : '?';
+                const response = await fetch(`${targetUrl}${separator}_t=${Date.now()}`, {
+                    method: 'GET',
+                    cache: 'no-store'
+                });
                 if (!response.ok) throw new Error("Error en la respuesta de la red");
-                
+
                 const data = await response.json();
-                
+
                 if (Array.isArray(data)) {
                     rawData = data;
                     updateDashboardUI();
-                    
+
                     document.getElementById('sync-dot').classList.remove('offline');
                     document.getElementById('sync-text').innerText = "Estado: Conectado a Google Sheets (En directo)";
-                    
+
                     if (showStatusAlert) {
                         showToast("¡Datos actualizados con éxito desde Google Sheets!");
                     }
@@ -1645,13 +1869,17 @@ function doGet() {
 
         function updateDashboardUI() {
             document.getElementById('response-count').innerText = `Respuestas: ${rawData.length}`;
-            
+
             updateBlock1();
             updateBlock2();
             updateBlock3();
+
+            if (document.getElementById('projectionModal').classList.contains('active')) {
+                renderProjectionSlide();
+            }
         }
 
-        function updateBlock1() {
+        function getToolsSummary() {
             const toolCounts = {};
             const standardTools = ['ChatGPT', 'Gemini', 'Claude', 'Copilot', 'Canva AI', 'Midjourney', 'Gamma', 'Perplexity'];
 
@@ -1672,12 +1900,16 @@ function doGet() {
                 });
             });
 
-            const sortedTools = Object.entries(toolCounts).sort((a, b) => b[1] - a[1]);
+            return Object.entries(toolCounts).sort((a, b) => b[1] - a[1]);
+        }
+
+        function updateBlock1() {
+            const sortedTools = getToolsSummary();
             const labels = sortedTools.map(item => item[0]);
             const values = sortedTools.map(item => item[1]);
 
             const vibrantPalette = [
-                '#0077c8', '#10b981', '#f59e0b', '#8b5cf6', 
+                '#0077c8', '#10b981', '#f59e0b', '#8b5cf6',
                 '#ec4899', '#3b82f6', '#14b8a6', '#f97316'
             ];
 
@@ -1686,9 +1918,42 @@ function doGet() {
             chartToolsBar.data.datasets[0].backgroundColor = vibrantPalette.slice(0, labels.slice(0, 8).length);
             chartToolsBar.update();
 
-            chartToolsDoughnut.data.labels = labels.slice(0, 5);
-            chartToolsDoughnut.data.datasets[0].data = values.slice(0, 5);
+            const top5Labels = labels.slice(0, 5);
+            const top5Values = values.slice(0, 5);
+            const totalTop5 = top5Values.reduce((sum, n) => sum + n, 0);
+
+            chartToolsDoughnut.data.labels = top5Labels;
+            chartToolsDoughnut.data.datasets[0].data = top5Values;
+            chartToolsDoughnut.options.plugins.legend.labels.generateLabels = function(chart) {
+                const ds = chart.data.datasets[0];
+                const sum = (ds.data || []).reduce((acc, v) => acc + (Number(v) || 0), 0);
+                return chart.data.labels.map((label, i) => {
+                    const val = Number(ds.data[i] || 0);
+                    const pct = sum > 0 ? ((val / sum) * 100).toFixed(1) : '0.0';
+                    return {
+                        text: `${label} (${pct}%)`,
+                        fillStyle: ds.backgroundColor[i],
+                        strokeStyle: ds.backgroundColor[i],
+                        hidden: !chart.getDataVisibility(i),
+                        index: i
+                    };
+                });
+            };
             chartToolsDoughnut.update();
+
+            // Insignias de porcentaje claras bajo el gráfico de Distribución de Categorías
+            const legendList = document.getElementById('categoryLegendList');
+            legendList.innerHTML = '';
+            if (totalTop5 > 0) {
+                top5Labels.forEach((label, i) => {
+                    const val = Number(top5Values[i] || 0);
+                    const pct = ((val / totalTop5) * 100).toFixed(1);
+                    const pill = document.createElement('span');
+                    pill.className = 'category-pill';
+                    pill.innerHTML = `<span class="category-dot" style="background:${vibrantPalette[i]}"></span>${escapeHtml(label)}: ${pct}% (${val})`;
+                    legendList.appendChild(pill);
+                });
+            }
 
             const cloudContainer = document.getElementById('toolsCloudContainer');
             cloudContainer.innerHTML = '';
@@ -1699,7 +1964,7 @@ function doGet() {
                 sortedTools.forEach(([tool, count]) => {
                     const tag = document.createElement('div');
                     tag.className = 'tool-tag';
-                    tag.innerHTML = `<i class="fa-solid fa-robot"></i> ${tool} <span class="count">${count}</span>`;
+                    tag.innerHTML = `<i class="fa-solid fa-robot"></i> ${escapeHtml(tool)} <span class="count">${count}</span>`;
                     cloudContainer.appendChild(tag);
                 });
             }
@@ -1785,6 +2050,7 @@ function doGet() {
             const modal = document.getElementById('projectionModal');
             modal.classList.add('active');
             currentSlideIndex = 0;
+            projectionBubblePage = 0;
             renderProjectionDots();
             renderProjectionSlide();
         }
@@ -1802,6 +2068,7 @@ function doGet() {
                 dot.className = `dot ${i === currentSlideIndex ? 'active' : ''}`;
                 dot.onclick = () => {
                     currentSlideIndex = i;
+                    projectionBubblePage = 0;
                     renderProjectionSlide();
                 };
                 container.appendChild(dot);
@@ -1810,12 +2077,31 @@ function doGet() {
 
         function nextProjectionSlide() {
             currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            projectionBubblePage = 0;
             renderProjectionSlide();
         }
 
         function prevProjectionSlide() {
             currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            projectionBubblePage = 0;
             renderProjectionSlide();
+        }
+
+        function changeProjectionBubblePage(delta) {
+            const entries = getExpectationEntries();
+            const totalPages = Math.max(1, Math.ceil(entries.length / PROJECTION_BUBBLES_PER_PAGE));
+            projectionBubblePage = Math.min(totalPages - 1, Math.max(0, projectionBubblePage + delta));
+            renderProjectionBubblesSlide();
+        }
+
+        function getExpectationEntries() {
+            return rawData
+                .map((row, idx) => ({
+                    index: idx + 1,
+                    text: String(row.col5_expectativas || '').trim(),
+                    timestamp: row.timestamp
+                }))
+                .filter(item => item.text.length > 0);
         }
 
         function initKeyboardNav() {
@@ -1823,14 +2109,72 @@ function doGet() {
                 const modal = document.getElementById('projectionModal');
                 if (modal.classList.contains('active')) {
                     if (e.key === 'ArrowRight' || e.key === 'Space') {
+                        e.preventDefault();
                         nextProjectionSlide();
                     } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
                         prevProjectionSlide();
                     } else if (e.key === 'Escape') {
                         closeProjectionMode();
                     }
                 }
             });
+        }
+
+        function renderProjectionBubblesSlide() {
+            const htmlContent = document.getElementById('projectionHtmlContent');
+            const entries = getExpectationEntries();
+            const totalPages = Math.max(1, Math.ceil(entries.length / PROJECTION_BUBBLES_PER_PAGE));
+            if (projectionBubblePage >= totalPages) projectionBubblePage = totalPages - 1;
+
+            const start = projectionBubblePage * PROJECTION_BUBBLES_PER_PAGE;
+            const pageItems = entries.slice(start, start + PROJECTION_BUBBLES_PER_PAGE);
+
+            let bubblesHtml = '';
+            if (pageItems.length === 0) {
+                bubblesHtml = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #64748b; font-size: 1.1rem;">
+                        No hay expectativas ni propuestas registradas todavía.
+                    </div>
+                `;
+            } else {
+                bubblesHtml = pageItems.map(item => `
+                    <div class="speech-bubble">
+                        <div class="speech-bubble-text">
+                            <i class="fa-solid fa-quote-left" style="color: #0077c8; margin-right: 0.45rem;"></i>
+                            ${escapeHtml(item.text)}
+                        </div>
+                        <div class="speech-bubble-footer">
+                            <span><i class="fa-solid fa-comment-dots"></i> Participante #${item.index}</span>
+                            <span><i class="fa-regular fa-clock"></i> ${formatTimestamp(item.timestamp)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            htmlContent.innerHTML = `
+                <div class="projection-bubbles-shell">
+                    <div class="projection-bubbles-toolbar">
+                        <div style="font-weight: 700; color: #005691; font-size: 0.95rem;">
+                            <i class="fa-solid fa-comments"></i> Total de aportaciones: ${entries.length}
+                        </div>
+                        <div class="projection-page-controls">
+                            <button class="projection-page-btn" onclick="changeProjectionBubblePage(-1)" ${projectionBubblePage <= 0 ? 'disabled' : ''}>
+                                <i class="fa-solid fa-arrow-left"></i> Anterior
+                            </button>
+                            <span style="font-weight: 700; color: #1e293b; font-size: 0.92rem; padding: 0 0.35rem;">
+                                Página ${projectionBubblePage + 1} de ${totalPages}
+                            </span>
+                            <button class="projection-page-btn" onclick="changeProjectionBubblePage(1)" ${projectionBubblePage >= totalPages - 1 ? 'disabled' : ''}>
+                                Siguiente <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="projection-bubbles-grid">
+                        ${bubblesHtml}
+                    </div>
+                </div>
+            `;
         }
 
         function renderProjectionSlide() {
@@ -1843,6 +2187,7 @@ function doGet() {
 
             if (chartProjection) {
                 chartProjection.destroy();
+                chartProjection = null;
             }
 
             canvas.style.display = 'block';
@@ -1851,7 +2196,7 @@ function doGet() {
             const ctx = canvas.getContext('2d');
 
             if (currentSlideIndex === 0) {
-                titleEl.innerText = "Herramientas de IA más Utilizadas";
+                titleEl.innerText = "1. Herramientas de IA más Utilizadas";
                 chartProjection = new Chart(ctx, {
                     type: 'bar',
                     data: JSON.parse(JSON.stringify(chartToolsBar.data)),
@@ -1869,23 +2214,55 @@ function doGet() {
                     }
                 });
             } else if (currentSlideIndex === 1) {
-                titleEl.innerText = "Distribución de Herramientas Destacadas";
+                titleEl.innerText = "1. Distribución de Categorías (% por herramienta)";
+                const doughnutData = JSON.parse(JSON.stringify(chartToolsDoughnut.data));
+                const total = (doughnutData.datasets[0].data || []).reduce((acc, v) => acc + (Number(v) || 0), 0);
                 chartProjection = new Chart(ctx, {
                     type: 'doughnut',
-                    data: JSON.parse(JSON.stringify(chartToolsDoughnut.data)),
+                    data: doughnutData,
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: {
-                            legend: { position: 'bottom', labels: { color: '#1e293b', font: { size: 16 } } }
+                            doughnutPercentPlugin: { fontSize: 16 },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#1e293b',
+                                    font: { size: 16 },
+                                    generateLabels(chart) {
+                                        const ds = chart.data.datasets[0];
+                                        return chart.data.labels.map((label, i) => {
+                                            const val = Number(ds.data[i] || 0);
+                                            const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+                                            return {
+                                                text: `${label} — ${pct}% (${val})`,
+                                                fillStyle: ds.backgroundColor[i],
+                                                strokeStyle: ds.backgroundColor[i],
+                                                hidden: !chart.getDataVisibility(i),
+                                                index: i
+                                            };
+                                        });
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label(context) {
+                                        const val = Number(context.raw || 0);
+                                        const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+                                        return ` ${context.label}: ${val} menciones (${pct}%)`;
+                                    }
+                                }
+                            }
                         }
                     }
                 });
             } else if (currentSlideIndex === 2) {
-                titleEl.innerText = "Resumen de Conocimientos y Competencia Digital";
+                titleEl.innerText = "2. Resumen de Conocimientos y Competencia Digital";
                 canvas.style.display = 'none';
                 htmlContent.style.display = 'flex';
-                
+
                 const avgIA = document.getElementById('kpi-ai-avg').innerText;
                 const avgDigital = document.getElementById('kpi-digital-avg').innerText;
                 const gap = document.getElementById('kpi-gap').innerText;
@@ -1910,7 +2287,7 @@ function doGet() {
                     </div>
                 `;
             } else if (currentSlideIndex === 3) {
-                titleEl.innerText = "Distribución del Nivel de IA (0 a 10)";
+                titleEl.innerText = "2. Distribución del Nivel de IA (0 a 10)";
                 chartProjection = new Chart(ctx, {
                     type: 'bar',
                     data: JSON.parse(JSON.stringify(chartAiBar.data)),
@@ -1925,7 +2302,7 @@ function doGet() {
                     }
                 });
             } else if (currentSlideIndex === 4) {
-                titleEl.innerText = "Distribución de Competencia Digital (0 a 10)";
+                titleEl.innerText = "2. Distribución de Competencia Digital (0 a 10)";
                 chartProjection = new Chart(ctx, {
                     type: 'bar',
                     data: JSON.parse(JSON.stringify(chartDigitalBar.data)),
@@ -1939,6 +2316,11 @@ function doGet() {
                         }
                     }
                 });
+            } else if (currentSlideIndex === 5) {
+                titleEl.innerText = "3. Expectativas Previas y Propuestas para la Formación";
+                canvas.style.display = 'none';
+                htmlContent.style.display = 'flex';
+                renderProjectionBubblesSlide();
             }
         }
 
@@ -1994,7 +2376,21 @@ function doGet() {
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } }
+                    plugins: {
+                        doughnutPercentPlugin: { fontSize: 12 },
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label(context) {
+                                    const ds = context.dataset;
+                                    const total = (ds.data || []).reduce((acc, v) => acc + (Number(v) || 0), 0);
+                                    const val = Number(context.raw || 0);
+                                    const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+                                    return ` ${context.label}: ${val} (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
                 }
             });
 
@@ -2069,232 +2465,345 @@ function doGet() {
             const avgAi = document.getElementById('kpi-ai-avg') ? document.getElementById('kpi-ai-avg').innerText : "0.0";
             const avgDigital = document.getElementById('kpi-digital-avg') ? document.getElementById('kpi-digital-avg').innerText : "0.0";
             const gap = document.getElementById('kpi-gap') ? document.getElementById('kpi-gap').innerText : "0.0";
-            const expectativas = rawData.map(r => r.col5_expectativas).filter(Boolean);
+            const expectativas = rawData
+                .map((row, idx) => ({
+                    index: idx + 1,
+                    text: String(row.col5_expectativas || '').trim(),
+                    timestamp: formatTimestamp(row.timestamp)
+                }))
+                .filter(item => item.text.length > 0);
+
+            // Paleta pastel clara para el informe PDF
+            const pastelBg = [244, 249, 255];
+            const pastelBlue = [219, 238, 255];
+            const pastelMint = [226, 248, 239];
+            const pastelLavender = [238, 233, 255];
+            const pastelPeach = [255, 243, 224];
+            const inkDark = [30, 41, 59];
+            const inkMuted = [100, 116, 139];
+            const accentBlue = [0, 119, 200];
 
             /* ======================================
-               ENCABEZADO / PORTADA
+               PORTADA PROFESIONAL EN TONOS PASTELES
                ====================================== */
-            pdf.setFillColor(0, 119, 200);
-            pdf.rect(0, 0, 210, 32, 'F');
+            pdf.setFillColor(...pastelBg);
+            pdf.rect(0, 0, 210, 297, 'F');
 
-            pdf.setTextColor(255, 255, 255);
+            // Franja decorativa superior suave
+            pdf.setFillColor(...pastelBlue);
+            pdf.rect(0, 0, 210, 74, 'F');
+            pdf.setFillColor(...pastelLavender);
+            pdf.circle(188, 28, 34, 'F');
+            pdf.setFillColor(...pastelMint);
+            pdf.circle(24, 66, 22, 'F');
+
+            // Tarjeta central de portada
+            pdf.setFillColor(255, 255, 255);
+            pdf.setDrawColor(184, 222, 255);
+            pdf.setLineWidth(0.6);
+            pdf.roundedRect(18, 52, 174, 134, 6, 6, 'FD');
+
+            pdf.setFillColor(...pastelLavender);
+            pdf.roundedRect(64, 66, 82, 10, 5, 5, 'F');
+            pdf.setTextColor(88, 63, 168);
             pdf.setFont("helvetica", "bold");
-            pdf.setFontSize(20);
-            pdf.text("INFORME DE EVALUACIÓN INICIAL", 105, 18, { align: "center" });
-            
-            pdf.setFontSize(10);
+            pdf.setFontSize(8.5);
+            pdf.text("EVALUACIÓN INICIAL · FORMACIÓN IA", 105, 72.5, { align: "center" });
+
+            pdf.setTextColor(...accentBlue);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(23);
+            pdf.text("INFORME DE EVALUACIÓN", 105, 96, { align: "center" });
+            pdf.text("INICIAL EN VIVO", 105, 108, { align: "center" });
+
+            pdf.setTextColor(...inkMuted);
             pdf.setFont("helvetica", "normal");
-            pdf.text("Formación en Inteligencia Artificial | Datos en Directo", 105, 26, { align: "center" });
-
-            let y = 42;
-
-            // Datos de Sesión
-            pdf.setTextColor(30, 41, 59);
             pdf.setFontSize(11);
-            pdf.setFont("helvetica", "bold");
-            pdf.text(`Fecha de informe: ${new Date().toLocaleDateString('es-ES')} ${new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'})}`, 15, y);
-            pdf.text(`Total de Participantes: ${total}`, 140, y);
+            pdf.text("Diagnóstico de herramientas, autoevaluación digital", 105, 124, { align: "center" });
+            pdf.text("y expectativas de los participantes", 105, 131, { align: "center" });
 
-            y += 10;
+            // Mini resumen en portada
+            const coverCards = [
+                { x: 26, fill: pastelLavender, border: [196, 181, 253], label: "PARTICIPANTES", val: `${total}` },
+                { x: 78, fill: pastelBlue, border: [147, 197, 253], label: "MEDIA IA", val: `${avgAi}/10` },
+                { x: 130, fill: pastelMint, border: [110, 231, 183], label: "COMP. DIGITAL", val: `${avgDigital}/10` }
+            ];
+            coverCards.forEach(c => {
+                pdf.setFillColor(...c.fill);
+                pdf.setDrawColor(...c.border);
+                pdf.roundedRect(c.x, 145, 54, 30, 4, 4, 'FD');
+                pdf.setTextColor(...inkMuted);
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(7.5);
+                pdf.text(c.label, c.x + 27, 155, { align: "center" });
+                pdf.setTextColor(...inkDark);
+                pdf.setFontSize(14);
+                pdf.text(c.val, c.x + 27, 168, { align: "center" });
+            });
+
+            // Metadatos de portada
+            pdf.setFillColor(255, 255, 255);
             pdf.setDrawColor(219, 234, 254);
-            pdf.setLineWidth(0.5);
-            pdf.line(15, y, 195, y);
+            pdf.roundedRect(18, 204, 174, 36, 5, 5, 'FD');
+            pdf.setTextColor(...inkDark);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(9.5);
+            pdf.text(`Fecha de emisión: ${new Date().toLocaleDateString('es-ES')} · ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`, 28, 219);
+            pdf.setFont("helvetica", "normal");
+            pdf.setTextColor(...inkMuted);
+            pdf.text("Elaborado por: El loco de la mochila", 28, 231);
 
             /* ======================================
-               BLOQUE 2: AUTOEVALUACIÓN DE CONOCIMIENTOS (SECCIÓN 2 COMPLETA)
-               ====================================== */
-            y += 10;
-            pdf.setFillColor(240, 247, 255);
-            pdf.roundedRect(15, y, 180, 8, 2, 2, 'F');
-            
-            pdf.setTextColor(0, 86, 145);
-            pdf.setFontSize(11);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("SECCIÓN 2: AUTOEVALUACIÓN DE CONOCIMIENTOS PREVIOS Y COMPETENCIA DIGITAL", 18, y + 5.5);
-
-            y += 14;
-
-            // Tarjetas KPI (Promedio IA, Promedio Digital, Brecha)
-            const cardWidth = 56;
-            const cardHeight = 22;
-
-            // KPI 1: Promedio IA
-            pdf.setFillColor(248, 250, 252);
-            pdf.setDrawColor(139, 92, 246);
-            pdf.roundedRect(15, y, cardWidth, cardHeight, 2, 2, 'FD');
-            pdf.setTextColor(100, 116, 139);
-            pdf.setFontSize(8);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("PROMEDIO CONOCIMIENTO IA", 15 + cardWidth/2, y + 6, { align: "center" });
-            pdf.setTextColor(139, 92, 246);
-            pdf.setFontSize(16);
-            pdf.text(`${avgAi} / 10`, 15 + cardWidth/2, y + 16, { align: "center" });
-
-            // KPI 2: Promedio Digital
-            pdf.setDrawColor(16, 185, 129);
-            pdf.roundedRect(77, y, cardWidth, cardHeight, 2, 2, 'FD');
-            pdf.setTextColor(100, 116, 139);
-            pdf.setFontSize(8);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("PROMEDIO COMP. DIGITAL", 77 + cardWidth/2, y + 6, { align: "center" });
-            pdf.setTextColor(16, 185, 129);
-            pdf.setFontSize(16);
-            pdf.text(`${avgDigital} / 10`, 77 + cardWidth/2, y + 16, { align: "center" });
-
-            // KPI 3: Brecha Digital / IA
-            pdf.setDrawColor(245, 158, 11);
-            pdf.roundedRect(139, y, cardWidth, cardHeight, 2, 2, 'FD');
-            pdf.setTextColor(100, 116, 139);
-            pdf.setFontSize(8);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("BRECHA DIGITAL / IA", 139 + cardWidth/2, y + 6, { align: "center" });
-            pdf.setTextColor(245, 158, 11);
-            pdf.setFontSize(16);
-            pdf.text(`${gap}`, 139 + cardWidth/2, y + 16, { align: "center" });
-
-            y += cardHeight + 10;
-
-            // Tabla Detallada de Distribución de Escala (0 a 10)
-            pdf.setTextColor(0, 86, 145);
-            pdf.setFontSize(10);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("Distribución de Frecuencias por Nivel (Escala 0 a 10):", 15, y);
-
-            y += 5;
-            
-            // Header Tabla
-            const colWidth = 13.5;
-            const startX = 15;
-            
-            pdf.setFillColor(0, 119, 200);
-            pdf.rect(startX, y, 180, 6, 'F');
-            pdf.setTextColor(255, 255, 255);
-            pdf.setFontSize(7.5);
-            pdf.text("Puntuación", startX + 12, y + 4.2);
-            for(let i = 0; i <= 10; i++) {
-                pdf.text(`${i}`, startX + 32 + (i * colWidth), y + 4.2, { align: "center" });
-            }
-
-            y += 6;
-            // Fila Nivel IA
-            pdf.setFillColor(245, 243, 255);
-            pdf.rect(startX, y, 180, 6, 'F');
-            pdf.setTextColor(109, 40, 217);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("Nivel IA", startX + 2, y + 4.2);
-            
-            const aiData = chartAiBar ? chartAiBar.data.datasets[0].data : new Array(11).fill(0);
-            const digitalData = chartDigitalBar ? chartDigitalBar.data.datasets[0].data : new Array(11).fill(0);
-
-            pdf.setFont("helvetica", "normal");
-            pdf.setTextColor(30, 41, 59);
-            for(let i = 0; i <= 10; i++) {
-                pdf.text(`${aiData[i] || 0}`, startX + 32 + (i * colWidth), y + 4.2, { align: "center" });
-            }
-
-            y += 6;
-            // Fila Competencia Digital
-            pdf.setFillColor(236, 253, 245);
-            pdf.rect(startX, y, 180, 6, 'F');
-            pdf.setTextColor(4, 120, 87);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("Comp. Digital", startX + 2, y + 4.2);
-            
-            pdf.setFont("helvetica", "normal");
-            pdf.setTextColor(30, 41, 59);
-            for(let i = 0; i <= 10; i++) {
-                pdf.text(`${digitalData[i] || 0}`, startX + 32 + (i * colWidth), y + 4.2, { align: "center" });
-            }
-
-            y += 12;
-
-            // Captura de Gráficos de la Sección 2 en imagen
-            try {
-                const chartAiCanvas = document.getElementById('chartAiBar');
-                const chartDigitalCanvas = document.getElementById('chartDigitalBar');
-                
-                if (chartAiCanvas && chartDigitalCanvas) {
-                    const imgAi = chartAiCanvas.toDataURL('image/png', 1.0);
-                    const imgDigital = chartDigitalCanvas.toDataURL('image/png', 1.0);
-
-                    pdf.addImage(imgAi, 'PNG', 15, y, 86, 48);
-                    pdf.addImage(imgDigital, 'PNG', 108, y, 86, 48);
-                    y += 52;
-                }
-            } catch (e) {
-                console.log("Error al incluir imágenes de gráficos de la Sección 2:", e);
-            }
-
-            /* ======================================
-               PÁGINA 2: SECCIÓN 1 (HERRAMIENTAS) Y SECCIÓN 3 (EXPECTATIVAS)
+               PÁGINA 2: SECCIÓN 1 (HERRAMIENTAS Y CATEGORÍAS)
                ====================================== */
             pdf.addPage();
-            let y2 = 20;
+            pdf.setFillColor(...pastelBg);
+            pdf.rect(0, 0, 210, 297, 'F');
 
-            // SECCIÓN 1: HERRAMIENTAS
-            pdf.setFillColor(240, 247, 255);
-            pdf.roundedRect(15, y2, 180, 8, 2, 2, 'F');
-            pdf.setTextColor(0, 86, 145);
-            pdf.setFontSize(11);
+            pdf.setFillColor(...pastelBlue);
+            pdf.roundedRect(15, 14, 180, 10, 3, 3, 'F');
+            pdf.setTextColor(...accentBlue);
             pdf.setFont("helvetica", "bold");
-            pdf.text("SECCIÓN 1: USO DE LA IA EN EL DÍA A DÍA", 18, y2 + 5.5);
+            pdf.setFontSize(11);
+            pdf.text("SECCIÓN 1 · USO DE LA IA EN EL DÍA A DÍA", 20, 20.6);
 
-            y2 += 12;
-
+            let y1 = 30;
             try {
                 const chartToolsCanvas = document.getElementById('chartToolsBar');
                 if (chartToolsCanvas) {
-                    const imgTools = chartToolsCanvas.toDataURL('image/png', 1.0);
-                    pdf.addImage(imgTools, 'PNG', 15, y2, 180, 65);
-                    y2 += 72;
+                    pdf.setFillColor(255, 255, 255);
+                    pdf.setDrawColor(184, 222, 255);
+                    pdf.roundedRect(15, y1, 180, 104, 4, 4, 'FD');
+                    pdf.setTextColor(...inkDark);
+                    pdf.setFontSize(9.5);
+                    pdf.text("Frecuencia de herramientas más utilizadas", 21, y1 + 8);
+                    pdf.addImage(chartToolsCanvas.toDataURL('image/png', 1.0), 'PNG', 20, y1 + 12, 170, 86);
+                    y1 += 112;
                 }
             } catch (e) {
-                console.log("Error al renderizar gráfico de herramientas:", e);
+                console.log("Error al incluir gráfico de barras de herramientas:", e);
             }
 
-            // SECCIÓN 3: EXPECTATIVAS
-            pdf.setFillColor(240, 247, 255);
-            pdf.roundedRect(15, y2, 180, 8, 2, 2, 'F');
-            pdf.setTextColor(0, 86, 145);
-            pdf.setFontSize(11);
-            pdf.setFont("helvetica", "bold");
-            pdf.text("SECCIÓN 3: EXPECTATIVAS PREVIAS Y PROPUESTAS", 18, y2 + 5.5);
-
-            y2 += 14;
-            pdf.setTextColor(30, 41, 59);
-            pdf.setFontSize(9.5);
-            pdf.setFont("helvetica", "normal");
-
-            if (expectativas.length === 0) {
-                pdf.text("No se han registrado propuestas o expectativas por escrito.", 15, y2);
-            } else {
-                expectativas.forEach((exp, index) => {
-                    const lines = pdf.splitTextToSize(`${index + 1}. ${exp}`, 175);
-
-                    if (y2 + (lines.length * 4.5) > 275) {
-                        pdf.addPage();
-                        y2 = 20;
-                    }
-
-                    pdf.text(lines, 15, y2);
-                    y2 += (lines.length * 4.5) + 3;
-                });
+            try {
+                const chartDoughnutCanvas = document.getElementById('chartToolsDoughnut');
+                if (chartDoughnutCanvas) {
+                    pdf.setFillColor(255, 255, 255);
+                    pdf.setDrawColor(196, 181, 253);
+                    pdf.roundedRect(15, y1, 180, 118, 4, 4, 'FD');
+                    pdf.setTextColor(...inkDark);
+                    pdf.setFontSize(9.5);
+                    pdf.text("Distribución de categorías (% por herramienta)", 21, y1 + 8);
+                    pdf.addImage(chartDoughnutCanvas.toDataURL('image/png', 1.0), 'PNG', 42, y1 + 13, 126, 98);
+                }
+            } catch (e) {
+                console.log("Error al incluir gráfico de distribución de categorías:", e);
             }
 
             /* ======================================
-               PIE DE PÁGINA Y NUMERACIÓN
+               PÁGINA 3: SECCIÓN 2 (AUTOEVALUACIÓN Y GRÁFICOS)
                ====================================== */
+            pdf.addPage();
+            pdf.setFillColor(...pastelBg);
+            pdf.rect(0, 0, 210, 297, 'F');
+
+            pdf.setFillColor(...pastelLavender);
+            pdf.roundedRect(15, 14, 180, 10, 3, 3, 'F');
+            pdf.setTextColor(88, 63, 168);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(11);
+            pdf.text("SECCIÓN 2 · AUTOEVALUACIÓN DE CONOCIMIENTOS Y COMPETENCIA DIGITAL", 20, 20.6);
+
+            let y = 32;
+            const cardWidth = 56;
+            const cardHeight = 24;
+
+            pdf.setFillColor(...pastelLavender);
+            pdf.setDrawColor(196, 181, 253);
+            pdf.roundedRect(15, y, cardWidth, cardHeight, 4, 4, 'FD');
+            pdf.setTextColor(...inkMuted);
+            pdf.setFontSize(7.5);
+            pdf.text("PROMEDIO CONOCIMIENTO IA", 15 + cardWidth / 2, y + 7, { align: "center" });
+            pdf.setTextColor(109, 40, 217);
+            pdf.setFontSize(16);
+            pdf.text(`${avgAi} / 10`, 15 + cardWidth / 2, y + 18, { align: "center" });
+
+            pdf.setFillColor(...pastelMint);
+            pdf.setDrawColor(110, 231, 183);
+            pdf.roundedRect(77, y, cardWidth, cardHeight, 4, 4, 'FD');
+            pdf.setTextColor(...inkMuted);
+            pdf.setFontSize(7.5);
+            pdf.text("PROMEDIO COMP. DIGITAL", 77 + cardWidth / 2, y + 7, { align: "center" });
+            pdf.setTextColor(4, 120, 87);
+            pdf.setFontSize(16);
+            pdf.text(`${avgDigital} / 10`, 77 + cardWidth / 2, y + 18, { align: "center" });
+
+            pdf.setFillColor(...pastelPeach);
+            pdf.setDrawColor(253, 211, 138);
+            pdf.roundedRect(139, y, cardWidth, cardHeight, 4, 4, 'FD');
+            pdf.setTextColor(...inkMuted);
+            pdf.setFontSize(7.5);
+            pdf.text("BRECHA DIGITAL / IA", 139 + cardWidth / 2, y + 7, { align: "center" });
+            pdf.setTextColor(180, 83, 9);
+            pdf.setFontSize(16);
+            pdf.text(`${gap}`, 139 + cardWidth / 2, y + 18, { align: "center" });
+
+            y += cardHeight + 10;
+
+            // Tabla de distribución 0-10
+            const colWidth = 13.2;
+            const startX = 15;
+            pdf.setFillColor(...pastelBlue);
+            pdf.roundedRect(startX, y, 180, 7, 2, 2, 'F');
+            pdf.setTextColor(...accentBlue);
+            pdf.setFontSize(7.5);
+            pdf.text("Escala", startX + 3, y + 4.8);
+            for (let i = 0; i <= 10; i++) {
+                pdf.text(`${i}`, startX + 35 + (i * colWidth), y + 4.8, { align: "center" });
+            }
+
+            y += 7;
+            const aiData = chartAiBar ? chartAiBar.data.datasets[0].data : new Array(11).fill(0);
+            const digitalData = chartDigitalBar ? chartDigitalBar.data.datasets[0].data : new Array(11).fill(0);
+
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(startX, y, 180, 7, 'F');
+            pdf.setTextColor(109, 40, 217);
+            pdf.text("Nivel IA", startX + 3, y + 4.8);
+            pdf.setTextColor(...inkDark);
+            for (let i = 0; i <= 10; i++) {
+                pdf.text(`${aiData[i] || 0}`, startX + 35 + (i * colWidth), y + 4.8, { align: "center" });
+            }
+
+            y += 7;
+            pdf.setFillColor(248, 253, 250);
+            pdf.rect(startX, y, 180, 7, 'F');
+            pdf.setTextColor(4, 120, 87);
+            pdf.text("Comp. Dig.", startX + 3, y + 4.8);
+            pdf.setTextColor(...inkDark);
+            for (let i = 0; i <= 10; i++) {
+                pdf.text(`${digitalData[i] || 0}`, startX + 35 + (i * colWidth), y + 4.8, { align: "center" });
+            }
+
+            y += 16;
+
+            try {
+                const chartAiCanvas = document.getElementById('chartAiBar');
+                const chartDigitalCanvas = document.getElementById('chartDigitalBar');
+
+                if (chartAiCanvas) {
+                    pdf.setFillColor(255, 255, 255);
+                    pdf.setDrawColor(196, 181, 253);
+                    pdf.roundedRect(15, y, 180, 78, 4, 4, 'FD');
+                    pdf.setTextColor(109, 40, 217);
+                    pdf.setFontSize(9.5);
+                    pdf.text("Distribución del nivel de conocimientos sobre IA (0 a 10)", 21, y + 8);
+                    pdf.addImage(chartAiCanvas.toDataURL('image/png', 1.0), 'PNG', 22, y + 12, 166, 60);
+                    y += 86;
+                }
+
+                if (chartDigitalCanvas) {
+                    pdf.setFillColor(255, 255, 255);
+                    pdf.setDrawColor(110, 231, 183);
+                    pdf.roundedRect(15, y, 180, 78, 4, 4, 'FD');
+                    pdf.setTextColor(4, 120, 87);
+                    pdf.setFontSize(9.5);
+                    pdf.text("Distribución del nivel de competencia digital (0 a 10)", 21, y + 8);
+                    pdf.addImage(chartDigitalCanvas.toDataURL('image/png', 1.0), 'PNG', 22, y + 12, 166, 60);
+                }
+            } catch (e) {
+                console.log("Error al incluir gráficos de la Sección 2:", e);
+            }
+
+            /* ======================================
+               PÁGINA 4+: SECCIÓN 3 (BOCADILLOS PASTELES)
+               ====================================== */
+            pdf.addPage();
+            pdf.setFillColor(...pastelBg);
+            pdf.rect(0, 0, 210, 297, 'F');
+
+            const drawSection3Header = () => {
+                pdf.setFillColor(...pastelMint);
+                pdf.roundedRect(15, 14, 180, 10, 3, 3, 'F');
+                pdf.setTextColor(4, 120, 87);
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(11);
+                pdf.text("SECCIÓN 3 · EXPECTATIVAS PREVIAS Y PROPUESTAS (BOCADILLOS)", 20, 20.6);
+            };
+
+            drawSection3Header();
+            let y3 = 34;
+
+            if (expectativas.length === 0) {
+                pdf.setFillColor(255, 255, 255);
+                pdf.roundedRect(15, y3, 180, 24, 4, 4, 'F');
+                pdf.setTextColor(...inkMuted);
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(10);
+                pdf.text("No se han registrado propuestas o expectativas por escrito.", 22, y3 + 14);
+            } else {
+                const bubblePalettes = [
+                    { fill: [255, 255, 255], border: [184, 222, 255] },
+                    { fill: [248, 252, 250], border: [167, 243, 208] },
+                    { fill: [250, 248, 255], border: [221, 214, 254] },
+                    { fill: [255, 251, 242], border: [253, 230, 138] }
+                ];
+
+                expectativas.forEach((item, idx) => {
+                    const lines = pdf.splitTextToSize(item.text, 162);
+                    const boxHeight = Math.max(22, (lines.length * 4.8) + 14);
+
+                    if (y3 + boxHeight + 8 > 276) {
+                        pdf.addPage();
+                        pdf.setFillColor(...pastelBg);
+                        pdf.rect(0, 0, 210, 297, 'F');
+                        drawSection3Header();
+                        y3 = 34;
+                    }
+
+                    const pal = bubblePalettes[idx % bubblePalettes.length];
+                    // Cola del bocadillo
+                    pdf.setFillColor(...pal.fill);
+                    pdf.setDrawColor(...pal.border);
+                    pdf.triangle(28, y3 + boxHeight - 0.4, 36, y3 + boxHeight - 0.4, 25, y3 + boxHeight + 6, 'F');
+                    pdf.line(28, y3 + boxHeight, 25, y3 + boxHeight + 6);
+                    pdf.line(36, y3 + boxHeight, 25, y3 + boxHeight + 6);
+
+                    // Cuerpo del bocadillo
+                    pdf.setFillColor(...pal.fill);
+                    pdf.setDrawColor(...pal.border);
+                    pdf.setLineWidth(0.5);
+                    pdf.roundedRect(15, y3, 180, boxHeight, 5, 5, 'FD');
+
+                    // Cabecera del bocadillo
+                    pdf.setTextColor(...accentBlue);
+                    pdf.setFont("helvetica", "bold");
+                    pdf.setFontSize(8);
+                    pdf.text(`Participante #${item.index}`, 21, y3 + 6.5);
+                    pdf.setTextColor(...inkMuted);
+                    pdf.setFont("helvetica", "normal");
+                    pdf.text(item.timestamp, 189, y3 + 6.5, { align: "right" });
+
+                    // Texto del comentario
+                    pdf.setTextColor(...inkDark);
+                    pdf.setFontSize(9.5);
+                    pdf.text(lines, 21, y3 + 13);
+
+                    y3 += boxHeight + 10;
+                });
+            }
+
+            // Numeración de páginas (excluyendo portada)
             const pages = pdf.getNumberOfPages();
-            for (let i = 1; i <= pages; i++) {
+            for (let i = 2; i <= pages; i++) {
                 pdf.setPage(i);
                 pdf.setFontSize(8);
-                pdf.setTextColor(100, 116, 139);
-                pdf.text(`Página ${i} de ${pages}`, 105, 290, { align: "center" });
+                pdf.setTextColor(...inkMuted);
+                pdf.text(`Página ${i - 1} de ${pages - 1}`, 105, 290, { align: "center" });
                 pdf.text("El loco de la mochila", 195, 290, { align: "right" });
             }
 
             pdf.save(`Informe_Evaluacion_Inicial_${new Date().toISOString().slice(0, 10)}.pdf`);
-            showToast("Informe PDF generado con todos los datos de la Sección 2.");
+            showToast("Informe PDF generado con portada pastel, gráficos y bocadillos.");
         }
 
         function exportToExcel() {
